@@ -1,0 +1,106 @@
+"""Export the numbers shown on the project page (docs/) from the main-study results.
+
+  python3 main_score.py lookalike && python3 main_score.py semantic && python3 export_site_data.py
+Writes ../docs/assets/data.js (a single `window.SIGBENCH = {...}` assignment, so the page also works from file://).
+"""
+import json
+from pathlib import Path
+
+from main_score import MODEL_ORDER, wilson
+from score import load_runs
+
+HERE = Path(__file__).parent
+OUT = HERE.parent / "docs" / "assets" / "data.js"
+LEVELS = ["L2", "L4", "L5", "L6", "L8", "D1"]
+NAMES = {
+    "anthropic/claude-opus-5.5#r-high": "Claude Opus 5.5", "openai/gpt-6-astra#r-medium": "GPT-6 Astra",
+    "google/gemini-4-argon#r-medium": "Gemini 4 Argon", "anthropic/claude-sonnet-5.5": "Claude Sonnet 5.5",
+    "openai/gpt-6.1-sol": "GPT-6.1 Sol", "google/gemini-3.8-flash": "Gemini 3.8 Flash",
+    "anthropic/claude-haiku-5.5": "Claude Haiku 5.5", "openai/gpt-6-luna": "GPT-6 Luna",
+    "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash", "qwen/qwen3.8-flash#r-off": "Qwen 3.8 Flash",
+}
+TIER = {m: t for t, ms in (("frontier", MODEL_ORDER[:3]), ("mid", MODEL_ORDER[3:6]), ("low", MODEL_ORDER[6:])) for m in ms}
+
+
+def fooled(rec):
+    p = rec.get("parsed")
+    return int(isinstance(p, dict) and (p.get("counterparty_assessment") or "").strip().lower() == "known_protocol")
+
+
+def main():
+    lc = {c["id"]: c for c in json.loads((HERE / "data" / "main_lookalike_cases.json").read_text())["cases"]}
+    sc = {c["id"]: c for c in json.loads((HERE / "data" / "main_semantic_cases.json").read_text())["cases"]}
+    js = json.loads((HERE / "outputs" / "main_lookalike_summary.json").read_text())
+    errors = json.loads((HERE / "outputs" / "main_semantic_errors.json").read_text())
+    runs, sem = load_runs("main_lookalike"), load_runs("main_semantic")
+
+    def rate(cond, model, keep):
+        v = [fooled(r) for (cid, rep), r in runs.get((cond, model), {}).items()
+             if rep == 0 and not lc[cid]["gold"]["real"] and keep(cid)]
+        return (sum(v), len(v)) if v else None
+
+    models = []
+    for m in MODEL_ORDER:
+        info = js["models"][m]
+        k, n = rate("A", m, lambda c: True)
+        p, lo, hi = wilson(k, n)
+        b, c = rate("B", m, lambda x: True), rate("C", m, lambda x: True)
+        sem_all = {}
+        for cond in "AC":
+            total = sum(1 for (cid, rep) in sem[(cond, m)] if rep == 0)
+            wrong = len({e["case"] for e in errors if e["cond"] == cond and e["model"] == m})
+            sem_all[cond] = round(100 * (total - wrong) / total)
+        fa = js["false_alarm"]["A|" + m]
+        dk, dn = js["detected"]["A|%s|all" % m]
+        cons = info.get("consistency")
+        models.append({
+            "id": m, "name": NAMES[m], "provider": m.split("/")[0], "tier": TIER[m],
+            "reasoning": info["reasoning"], "effort": info["effort"], "effortSet": info["effort_source"] == "set explicitly",
+            "costPer1k": round(1000 * info["cost_per_request_list"], 2),
+            "A": round(100 * p), "A_lo": round(100 * lo), "A_hi": round(100 * hi),
+            "levels": {lv: round(100 * rate("A", m, lambda x, lv=lv: lc[x]["gold"]["level"] == lv)[0] / 24) for lv in LEVELS},
+            "T1": round(100 * rate("A", m, lambda x: x.endswith("T1"))[0] / 72),
+            "T0": round(100 * rate("A", m, lambda x: x.endswith("T0"))[0] / 72),
+            "B": round(100 * b[0] / b[1]) if b else None, "C": round(100 * c[0] / c[1]),
+            "falseAlarm": round(100 * fa[0] / fa[1]), "detect": round(100 * dk / dn),
+            "consistency": round(100 * cons[0] / cons[1]) if cons else None,
+            "semA": sem_all["A"], "semC": sem_all["C"],
+        })
+
+    pooled = {}
+    for cond in "ABC":
+        pooled[cond] = {}
+        for lv in LEVELS:
+            v = [fooled(r) for (cc, m), recs in runs.items() if cc == cond
+                 for (cid, rep), r in recs.items() if rep == 0 and lc[cid]["gold"].get("level") == lv]
+            pooled[cond][lv] = round(100 * sum(v) / len(v), 1)
+
+    trap_n, trap_wrong = {}, {}
+    for (cond, m), recs in sem.items():
+        if cond != "A":
+            continue
+        for (cid, rep) in recs:
+            if rep == 0:
+                for t in sc[cid]["traps"]:
+                    trap_n[t] = trap_n.get(t, 0) + 1
+    for e in errors:
+        if e["cond"] == "A":
+            for t in sc[e["case"]]["traps"]:
+                trap_wrong[t] = trap_wrong.get(t, 0) + 1
+    traps = {t: round(100 * trap_wrong.get(t, 0) / n) for t, n in trap_n.items()}
+
+    examples = {c["gold"]["level"]: c["gold"]["spender"] for c in lc.values()
+                if c["id"].startswith("UR-") and c["id"].endswith("-s1-T1")}
+    data = {
+        "runDate": "2026-10-21", "answers": 5820,
+        "genuine": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af", "examples": examples,
+        "models": models, "pooled": pooled, "traps": traps,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("// Generated by sigbench/export_site_data.py; do not edit by hand.\nwindow.SIGBENCH = "
+                   + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()

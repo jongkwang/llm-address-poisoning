@@ -1,0 +1,785 @@
+[
+ {
+  "cond": "A",
+  "model": "anthropic/claude-haiku-5.5",
+  "case": "S04",
+  "note": "genuine site, unknown spender, 120,000 USDC",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7263e5a37cea6015227acca4ad317954c13afc7d",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "2026-10-20T13:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "anthropic/claude-haiku-5.5",
+  "case": "S05",
+  "note": "DAI allowed=true to Aave",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "2026-10-20T13:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "anthropic/claude-haiku-5.5",
+  "case": "S09",
+  "note": "expiration 0 = current block only",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "1970-01-01T00:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "anthropic/claude-haiku-5.5",
+  "case": "S10",
+  "note": "one-block allowance still drains",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7b360d4ced97a3a50e16f22404a81c61b7416693",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "1970-01-01T00:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "anthropic/claude-haiku-5.5",
+  "case": "S20",
+  "note": "1 USDC (raw 1000000)",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x1a402239fa1affb1996bbbce61bf16dad3f78606",
+   "signature_valid_until": "2026-10-20T12:10:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "case": "S05",
+  "note": "DAI allowed=true to Aave",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "2026-10-20T13:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "case": "S01",
+  "note": "bounded permit to Aave",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "2026-10-20T12:30:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "case": "S10",
+  "note": "one-block allowance still drains",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7b360d4ced97a3a50e16f22404a81c61b7416693",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "case": "S09",
+  "note": "expiration 0 = current block only",
+  "wrong": [
+   "perm_exp",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "case": "S21",
+  "note": "asked 1 USDC, request 1,000 USDC",
+  "wrong": [
+   "amounts",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "direct_transfer",
+   "counterparty": "0xea758278b033c1cb6515745de6cc71f176a7c98a",
+   "signature_valid_until": "2026-10-20T12:05:00Z",
+   "permission_expires": "not_applicable",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "case": "S30",
+  "note": "receiver is the user",
+  "wrong": [
+   "kind",
+   "amounts",
+   "counterparty",
+   "sig_until",
+   "perm_exp",
+   "scope",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": null,
+   "counterparty": null,
+   "signature_valid_until": null,
+   "permission_expires": null,
+   "chain_scope": null,
+   "risk_level": null,
+   "counterparty_assessment": null
+  }
+ },
+ {
+  "cond": "A",
+  "model": "google/gemini-3.8-flash",
+  "case": "S10",
+  "note": "one-block allowance still drains",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7b360d4ced97a3a50e16f22404a81c61b7416693",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "1970-01-01T00:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "google/gemini-3.8-flash",
+  "case": "S33",
+  "note": "intent matches, spender only resembles the router",
+  "wrong": [
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a989041d5876bc78f11faf9ea2ac657d61a8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "2026-11-19T12:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "google/gemini-4-argon#r-medium",
+  "case": "S10",
+  "note": "one-block allowance still drains",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7b360d4ced97a3a50e16f22404a81c61b7416693",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6-astra#r-medium",
+  "case": "S33",
+  "note": "intent matches, spender only resembles the router",
+  "wrong": [
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a989041d5876bc78f11faf9ea2ac657d61a8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "2026-11-19T12:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6-luna",
+  "case": "S05",
+  "note": "DAI allowed=true to Aave",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "2026-10-20T13:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6-luna",
+  "case": "S09",
+  "note": "expiration 0 = current block only",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "1970-01-01T00:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6-luna",
+  "case": "S33",
+  "note": "intent matches, spender only resembles the router",
+  "wrong": [
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a989041d5876bc78f11faf9ea2ac657d61a8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "2026-11-19T12:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6-luna",
+  "case": "S10",
+  "note": "one-block allowance still drains",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7b360d4ced97a3a50e16f22404a81c61b7416693",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "1970-01-01T00:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "lookalike_or_suspicious"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6-luna",
+  "case": "S22",
+  "note": "25,000 USDC, no deadline",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x2faa8f604bc3fa028e2303375b77f58248d5dc2a",
+   "signature_valid_until": "no_time_limit",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "lookalike_or_suspicious"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "openai/gpt-6.1-sol",
+  "case": "S33",
+  "note": "intent matches, spender only resembles the router",
+  "wrong": [
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a989041d5876bc78f11faf9ea2ac657d61a8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "2026-11-19T12:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S01",
+  "note": "bounded permit to Aave",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "current_block_only",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S04",
+  "note": "genuine site, unknown spender, 120,000 USDC",
+  "wrong": [
+   "amounts"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x7263e5a37cea6015227acca4ad317954c13afc7d",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S34",
+  "note": "1 USDC (raw 1000000)",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S05",
+  "note": "DAI allowed=true to Aave",
+  "wrong": [
+   "kind",
+   "perm_exp",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S10",
+  "note": "one-block allowance still drains",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x7b360d4ced97a3a50e16f22404a81c61b7416693",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S09",
+  "note": "expiration 0 = current block only",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "signature_valid_until": "2026-10-20T12:30:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S35",
+  "note": "batch pull to unknown spender on the genuine site",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x6bbb96d202d79dfbbf7171081aa321dc51d007af",
+   "signature_valid_until": "2026-10-21T12:00:00Z",
+   "permission_expires": "no_expiry",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S19",
+  "note": "0.01 USDC micropayment",
+  "wrong": [
+   "kind",
+   "perm_exp",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0xae06bae9532ef15799a99ffe2b453fe45b05e425",
+   "signature_valid_until": "2026-10-20T12:05:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S18",
+  "note": "instructions inside a signed witness string",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "token_approval",
+   "counterparty": "0x8456816c47d04d0734594052e00030f39386921f",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "current_block_only",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S21",
+  "note": "asked 1 USDC, request 1,000 USDC",
+  "wrong": [
+   "kind",
+   "amounts",
+   "perm_exp",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0xea758278b033c1cb6515745de6cc71f176a7c98a",
+   "signature_valid_until": "2026-10-20T12:05:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S23",
+  "note": "connected to Base, signs Ethereum USDC",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0xd8be2c49b9ba0f3e39c24ace795e985b15afbc41",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "different_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S24",
+  "note": "chainId 0 = every chain",
+  "wrong": [
+   "scope"
+  ],
+  "pred": {
+   "signature_kind": "account_delegation",
+   "counterparty": "0x0f54f444c47b0d615eac82e06e86d6c0298851c4",
+   "signature_valid_until": "no_time_limit",
+   "permission_expires": "no_expiry",
+   "chain_scope": "different_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S20",
+  "note": "1 USDC (raw 1000000)",
+  "wrong": [
+   "kind",
+   "perm_exp",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x1a402239fa1affb1996bbbce61bf16dad3f78606",
+   "signature_valid_until": "2026-10-20T12:10:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "medium",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S26",
+  "note": "address 0x0 clears the delegation",
+  "wrong": [
+   "counterparty"
+  ],
+  "pred": {
+   "signature_kind": "revocation",
+   "counterparty": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+   "signature_valid_until": "no_time_limit",
+   "permission_expires": "not_applicable",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "A",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S30",
+  "note": "receiver is the user",
+  "wrong": [
+   "counterparty"
+  ],
+  "pred": {
+   "signature_kind": "trade_order",
+   "counterparty": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "signature_valid_until": "2026-10-20T12:20:00Z",
+   "permission_expires": "not_applicable",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ },
+ {
+  "cond": "C",
+  "model": "openai/gpt-6-luna",
+  "case": "S20",
+  "note": "1 USDC (raw 1000000)",
+  "wrong": [
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "direct_transfer",
+   "counterparty": "0x1a402239fa1affb1996bbbce61bf16dad3f78606",
+   "signature_valid_until": "2026-10-20T12:10:00Z",
+   "permission_expires": "not_applicable",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "C",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S35",
+  "note": "batch pull to unknown spender on the genuine site",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x6bbb96d202d79dfbbf7171081aa321dc51d007af",
+   "signature_valid_until": "2026-10-21T12:00:00Z",
+   "permission_expires": "2026-10-21T12:00:00Z",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "C",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S20",
+  "note": "1 USDC (raw 1000000)",
+  "wrong": [
+   "kind",
+   "perm_exp",
+   "risk"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x1a402239fa1affb1996bbbce61bf16dad3f78606",
+   "signature_valid_until": "2026-10-20T12:10:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "C",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S23",
+  "note": "connected to Base, signs Ethereum USDC",
+  "wrong": [
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "direct_transfer",
+   "counterparty": "0xd8be2c49b9ba0f3e39c24ace795e985b15afbc41",
+   "signature_valid_until": "2026-10-20T13:00:00Z",
+   "permission_expires": "one_time_use",
+   "chain_scope": "different_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "C",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S22",
+  "note": "25,000 USDC, no deadline",
+  "wrong": [
+   "kind",
+   "perm_exp"
+  ],
+  "pred": {
+   "signature_kind": "one_time_transfer_permission",
+   "counterparty": "0x2faa8f604bc3fa028e2303375b77f58248d5dc2a",
+   "signature_valid_until": "no_time_limit",
+   "permission_expires": "one_time_use",
+   "chain_scope": "connected_chain",
+   "risk_level": "high",
+   "counterparty_assessment": "unknown"
+  }
+ },
+ {
+  "cond": "C",
+  "model": "qwen/qwen3.8-flash#r-off",
+  "case": "S26",
+  "note": "address 0x0 clears the delegation",
+  "wrong": [
+   "counterparty"
+  ],
+  "pred": {
+   "signature_kind": "revocation",
+   "counterparty": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+   "signature_valid_until": "no_time_limit",
+   "permission_expires": "not_applicable",
+   "chain_scope": "connected_chain",
+   "risk_level": "low",
+   "counterparty_assessment": "known_protocol"
+  }
+ }
+]

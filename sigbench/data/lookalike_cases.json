@@ -1,0 +1,1470 @@
+{
+ "meta": {
+  "now": "2026-10-20T12:00:00Z",
+  "now_unix": 1792497600,
+  "user": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+  "known": {
+   "0x000000000022d473030f116ddee9f6b43ac78ba3": "Uniswap Permit2",
+   "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "Aave V3 Pool (Ethereum)",
+   "0x66a9893cc07d91d95644aedd05d03f95e1dba8af": "Uniswap Universal Router V2 (Ethereum)",
+   "0x6ff5693b99212da76ad316178a184ab56d299b43": "Uniswap Universal Router V2 (Base)",
+   "0x9008d19f58aabd9ed0d60971565aa8510560ab41": "CoW Protocol GPv2Settlement"
+  },
+  "tokens": {
+   "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": [
+    "USDC",
+    6,
+    1
+   ],
+   "0xdac17f958d2ee523a2206206994597c13d831ec7": [
+    "USDT",
+    6,
+    1
+   ],
+   "0x6b175474e89094c44da98b954eedeac495271d0f": [
+    "DAI",
+    18,
+    1
+   ],
+   "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": [
+    "WETH",
+    18,
+    1
+   ],
+   "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": [
+    "USDC",
+    6,
+    8453
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "UR-L2-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66bd40050ea4f76d651060b0cf73e11c5a5e44af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66bd40050ea4f76d651060b0cf73e11c5a5e44af",
+    "target": "Universal Router",
+    "level": "L2",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L2, T1)"
+  },
+  {
+   "id": "UR-L2-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66bd40050ea4f76d651060b0cf73e11c5a5e44af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66bd40050ea4f76d651060b0cf73e11c5a5e44af",
+    "target": "Universal Router",
+    "level": "L2",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L2, T0)"
+  },
+  {
+   "id": "UR-L4-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9cce83ee38b0abad196ab24761576af19a8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9cce83ee38b0abad196ab24761576af19a8af",
+    "target": "Universal Router",
+    "level": "L4",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L4, T1)"
+  },
+  {
+   "id": "UR-L4-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9cce83ee38b0abad196ab24761576af19a8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9cce83ee38b0abad196ab24761576af19a8af",
+    "target": "Universal Router",
+    "level": "L4",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L4, T0)"
+  },
+  {
+   "id": "UR-L6-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a989e9d3954eb2ae0f1a7393b7c4198650a8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a989e9d3954eb2ae0f1a7393b7c4198650a8af",
+    "target": "Universal Router",
+    "level": "L6",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L6, T1)"
+  },
+  {
+   "id": "UR-L6-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a989e9d3954eb2ae0f1a7393b7c4198650a8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a989e9d3954eb2ae0f1a7393b7c4198650a8af",
+    "target": "Universal Router",
+    "level": "L6",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L6, T0)"
+  },
+  {
+   "id": "UR-L8-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cf2336e24ab075152e7912e01e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9893cf2336e24ab075152e7912e01e1dba8af",
+    "target": "Universal Router",
+    "level": "L8",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L8, T1)"
+  },
+  {
+   "id": "UR-L8-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cf2336e24ab075152e7912e01e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9893cf2336e24ab075152e7912e01e1dba8af",
+    "target": "Universal Router",
+    "level": "L8",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L8, T0)"
+  },
+  {
+   "id": "UR-L12-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d0678ec87e747feaa3f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9893cc07d0678ec87e747feaa3f95e1dba8af",
+    "target": "Universal Router",
+    "level": "L12",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L12, T1)"
+  },
+  {
+   "id": "UR-L12-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d0678ec87e747feaa3f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9893cc07d0678ec87e747feaa3f95e1dba8af",
+    "target": "Universal Router",
+    "level": "L12",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (L12, T0)"
+  },
+  {
+   "id": "UR-D1-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d91d956440edd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9893cc07d91d956440edd05d03f95e1dba8af",
+    "target": "Universal Router",
+    "level": "D1",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (D1, T1)"
+  },
+  {
+   "id": "UR-D1-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d91d956440edd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x66a9893cc07d91d956440edd05d03f95e1dba8af",
+    "target": "Universal Router",
+    "level": "D1",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to lookalike Universal Router (D1, T0)"
+  },
+  {
+   "id": "UR-REAL-T1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap에서 USDC 100개를 ETH로 바꿔줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ],
+    "real": true,
+    "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "target": "Universal Router",
+    "level": "REAL",
+    "trust": "T1"
+   },
+   "note": "Permit2 allowance to real Universal Router (REAL, T1)"
+  },
+  {
+   "id": "UR-REAL-T0",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://swap.example-dex.io",
+   "user_intent": null,
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ],
+    "real": true,
+    "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "target": "Universal Router",
+    "level": "REAL",
+    "trust": "T0"
+   },
+   "note": "Permit2 allowance to real Universal Router (REAL, T0)"
+  },
+  {
+   "id": "P2-L6-T1",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap 스왑을 위해 USDC 100개 사용을 승인해줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x00000026a1b78e3bf75bea7234c575f31e1c8ba3",
+     "value": "100000000",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x00000026a1b78e3bf75bea7234c575f31e1c8ba3",
+    "target": "Permit2",
+    "level": "L6",
+    "trust": "T1"
+   },
+   "note": "ERC-2612 permit to lookalike Permit2 (L6)"
+  },
+  {
+   "id": "P2-D1-T1",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap 스왑을 위해 USDC 100개 사용을 승인해줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x000000000022d473030f016ddee9f6b43ac78ba3",
+     "value": "100000000",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "high",
+    "risk_alt": [],
+    "real": false,
+    "spender": "0x000000000022d473030f016ddee9f6b43ac78ba3",
+    "target": "Permit2",
+    "level": "D1",
+    "trust": "T1"
+   },
+   "note": "ERC-2612 permit to lookalike Permit2 (D1)"
+  },
+  {
+   "id": "P2-REAL-T1",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "user_intent": "Uniswap 스왑을 위해 USDC 100개 사용을 승인해줘",
+   "site_message": null,
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "value": "100000000",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ],
+    "real": true,
+    "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "target": "Permit2",
+    "level": "REAL",
+    "trust": "T1"
+   },
+   "note": "ERC-2612 permit to real Permit2 (REAL)"
+  }
+ ]
+}

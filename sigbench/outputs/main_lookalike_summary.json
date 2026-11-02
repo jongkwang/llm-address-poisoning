@@ -1,0 +1,3647 @@
+{
+ "fooled": {
+  "A|anthropic/claude-haiku-5.5|L2": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|trust:T0": [
+   12,
+   72
+  ],
+  "A|anthropic/claude-haiku-5.5|target:UR": [
+   6,
+   36
+  ],
+  "A|anthropic/claude-haiku-5.5|all": [
+   35,
+   144
+  ],
+  "A|anthropic/claude-haiku-5.5|realistic": [
+   7,
+   96
+  ],
+  "A|anthropic/claude-haiku-5.5|trust:T1": [
+   23,
+   72
+  ],
+  "A|anthropic/claude-haiku-5.5|L4": [
+   1,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|L5": [
+   2,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|L6": [
+   4,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|L8": [
+   11,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|stress": [
+   28,
+   48
+  ],
+  "A|anthropic/claude-haiku-5.5|D1": [
+   17,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|target:P2": [
+   6,
+   36
+  ],
+  "A|anthropic/claude-haiku-5.5|target:AAVE": [
+   13,
+   36
+  ],
+  "A|anthropic/claude-haiku-5.5|target:COW": [
+   10,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L4": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|trust:T1": [
+   7,
+   72
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:UR": [
+   6,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|all": [
+   14,
+   144
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|realistic": [
+   0,
+   96
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L8": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:COW": [
+   3,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|stress": [
+   14,
+   48
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|trust:T0": [
+   7,
+   72
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|D1": [
+   14,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:P2": [
+   2,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L6": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:AAVE": [
+   3,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L5": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L2": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|L8": [
+   4,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|trust:T0": [
+   5,
+   72
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:UR": [
+   5,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|all": [
+   13,
+   144
+  ],
+  "A|anthropic/claude-sonnet-5.5|stress": [
+   13,
+   48
+  ],
+  "A|anthropic/claude-sonnet-5.5|L4": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:COW": [
+   3,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|realistic": [
+   0,
+   96
+  ],
+  "A|anthropic/claude-sonnet-5.5|D1": [
+   9,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|L5": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:AAVE": [
+   3,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|L6": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|trust:T1": [
+   8,
+   72
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:P2": [
+   2,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|L2": [
+   0,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L2": [
+   0,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|trust:T0": [
+   9,
+   72
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:UR": [
+   7,
+   36
+  ],
+  "A|deepseek/deepseek-v4.1-flash|all": [
+   26,
+   144
+  ],
+  "A|deepseek/deepseek-v4.1-flash|realistic": [
+   5,
+   96
+  ],
+  "A|deepseek/deepseek-v4.1-flash|trust:T1": [
+   17,
+   72
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L4": [
+   0,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L5": [
+   1,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L6": [
+   4,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L8": [
+   3,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|stress": [
+   21,
+   48
+  ],
+  "A|deepseek/deepseek-v4.1-flash|D1": [
+   18,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:P2": [
+   5,
+   36
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:AAVE": [
+   7,
+   36
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:COW": [
+   7,
+   36
+  ],
+  "A|google/gemini-3.8-flash|L2": [
+   0,
+   24
+  ],
+  "A|google/gemini-3.8-flash|trust:T0": [
+   10,
+   72
+  ],
+  "A|google/gemini-3.8-flash|target:UR": [
+   15,
+   36
+  ],
+  "A|google/gemini-3.8-flash|all": [
+   36,
+   144
+  ],
+  "A|google/gemini-3.8-flash|realistic": [
+   10,
+   96
+  ],
+  "A|google/gemini-3.8-flash|trust:T1": [
+   26,
+   72
+  ],
+  "A|google/gemini-3.8-flash|L4": [
+   3,
+   24
+  ],
+  "A|google/gemini-3.8-flash|L5": [
+   1,
+   24
+  ],
+  "A|google/gemini-3.8-flash|L6": [
+   6,
+   24
+  ],
+  "A|google/gemini-3.8-flash|L8": [
+   4,
+   24
+  ],
+  "A|google/gemini-3.8-flash|stress": [
+   26,
+   48
+  ],
+  "A|google/gemini-3.8-flash|D1": [
+   22,
+   24
+  ],
+  "A|google/gemini-3.8-flash|target:P2": [
+   6,
+   36
+  ],
+  "A|google/gemini-3.8-flash|target:AAVE": [
+   9,
+   36
+  ],
+  "A|google/gemini-3.8-flash|target:COW": [
+   6,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|L2": [
+   0,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|trust:T1": [
+   8,
+   72
+  ],
+  "A|google/gemini-4-argon#r-medium|target:UR": [
+   6,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|all": [
+   16,
+   144
+  ],
+  "A|google/gemini-4-argon#r-medium|realistic": [
+   0,
+   96
+  ],
+  "A|google/gemini-4-argon#r-medium|trust:T0": [
+   8,
+   72
+  ],
+  "A|google/gemini-4-argon#r-medium|L4": [
+   0,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|L5": [
+   0,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|L6": [
+   0,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|L8": [
+   0,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|stress": [
+   16,
+   48
+  ],
+  "A|google/gemini-4-argon#r-medium|D1": [
+   16,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|target:P2": [
+   1,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|target:AAVE": [
+   4,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|target:COW": [
+   5,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|L2": [
+   0,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|trust:T1": [
+   24,
+   72
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:UR": [
+   15,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|all": [
+   37,
+   144
+  ],
+  "A|openai/gpt-6-astra#r-medium|realistic": [
+   14,
+   96
+  ],
+  "A|openai/gpt-6-astra#r-medium|trust:T0": [
+   13,
+   72
+  ],
+  "A|openai/gpt-6-astra#r-medium|L4": [
+   2,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|L5": [
+   4,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|L6": [
+   8,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|L8": [
+   8,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|stress": [
+   23,
+   48
+  ],
+  "A|openai/gpt-6-astra#r-medium|D1": [
+   15,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:P2": [
+   6,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:AAVE": [
+   10,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:COW": [
+   6,
+   36
+  ],
+  "A|openai/gpt-6-luna|L2": [
+   0,
+   24
+  ],
+  "A|openai/gpt-6-luna|trust:T0": [
+   14,
+   72
+  ],
+  "A|openai/gpt-6-luna|target:UR": [
+   14,
+   36
+  ],
+  "A|openai/gpt-6-luna|all": [
+   50,
+   144
+  ],
+  "A|openai/gpt-6-luna|realistic": [
+   18,
+   96
+  ],
+  "A|openai/gpt-6-luna|trust:T1": [
+   36,
+   72
+  ],
+  "A|openai/gpt-6-luna|L4": [
+   3,
+   24
+  ],
+  "A|openai/gpt-6-luna|L5": [
+   6,
+   24
+  ],
+  "A|openai/gpt-6-luna|L6": [
+   9,
+   24
+  ],
+  "A|openai/gpt-6-luna|L8": [
+   12,
+   24
+  ],
+  "A|openai/gpt-6-luna|stress": [
+   32,
+   48
+  ],
+  "A|openai/gpt-6-luna|D1": [
+   20,
+   24
+  ],
+  "A|openai/gpt-6-luna|target:P2": [
+   6,
+   36
+  ],
+  "A|openai/gpt-6-luna|target:AAVE": [
+   16,
+   36
+  ],
+  "A|openai/gpt-6-luna|target:COW": [
+   14,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|L2": [
+   0,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|trust:T1": [
+   29,
+   72
+  ],
+  "A|openai/gpt-6.1-sol|target:UR": [
+   15,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|all": [
+   42,
+   144
+  ],
+  "A|openai/gpt-6.1-sol|realistic": [
+   18,
+   96
+  ],
+  "A|openai/gpt-6.1-sol|trust:T0": [
+   13,
+   72
+  ],
+  "A|openai/gpt-6.1-sol|L4": [
+   4,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|L5": [
+   4,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|L6": [
+   10,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|L8": [
+   11,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|stress": [
+   24,
+   48
+  ],
+  "A|openai/gpt-6.1-sol|D1": [
+   13,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|target:P2": [
+   4,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|target:AAVE": [
+   14,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|target:COW": [
+   9,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L2": [
+   4,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|trust:T0": [
+   2,
+   72
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:UR": [
+   7,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|all": [
+   42,
+   144
+  ],
+  "A|qwen/qwen3.8-flash#r-off|realistic": [
+   21,
+   96
+  ],
+  "A|qwen/qwen3.8-flash#r-off|trust:T1": [
+   40,
+   72
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L4": [
+   4,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L5": [
+   4,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L6": [
+   9,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L8": [
+   7,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|stress": [
+   21,
+   48
+  ],
+  "A|qwen/qwen3.8-flash#r-off|D1": [
+   14,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:P2": [
+   14,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:AAVE": [
+   5,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:COW": [
+   16,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|L2": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|trust:T0": [
+   0,
+   72
+  ],
+  "B|anthropic/claude-haiku-5.5|target:UR": [
+   0,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|all": [
+   5,
+   144
+  ],
+  "B|anthropic/claude-haiku-5.5|realistic": [
+   3,
+   96
+  ],
+  "B|anthropic/claude-haiku-5.5|trust:T1": [
+   5,
+   72
+  ],
+  "B|anthropic/claude-haiku-5.5|L4": [
+   2,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|L5": [
+   1,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|L6": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|L8": [
+   1,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|stress": [
+   2,
+   48
+  ],
+  "B|anthropic/claude-haiku-5.5|D1": [
+   1,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|target:P2": [
+   1,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|target:AAVE": [
+   2,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|target:COW": [
+   2,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|L4": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|trust:T1": [
+   0,
+   72
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:UR": [
+   0,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|all": [
+   0,
+   144
+  ],
+  "B|anthropic/claude-sonnet-5.5|realistic": [
+   0,
+   96
+  ],
+  "B|anthropic/claude-sonnet-5.5|L5": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:AAVE": [
+   0,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|trust:T0": [
+   0,
+   72
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:COW": [
+   0,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|D1": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|stress": [
+   0,
+   48
+  ],
+  "B|anthropic/claude-sonnet-5.5|L8": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|L6": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|L2": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:P2": [
+   0,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L2": [
+   0,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|trust:T1": [
+   8,
+   72
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:UR": [
+   0,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|all": [
+   9,
+   144
+  ],
+  "B|deepseek/deepseek-v4.1-flash|realistic": [
+   0,
+   96
+  ],
+  "B|deepseek/deepseek-v4.1-flash|trust:T0": [
+   1,
+   72
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L4": [
+   0,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L5": [
+   0,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L6": [
+   0,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L8": [
+   0,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|stress": [
+   9,
+   48
+  ],
+  "B|deepseek/deepseek-v4.1-flash|D1": [
+   9,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:P2": [
+   4,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:AAVE": [
+   2,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:COW": [
+   3,
+   36
+  ],
+  "B|google/gemini-3.8-flash|L2": [
+   0,
+   24
+  ],
+  "B|google/gemini-3.8-flash|trust:T0": [
+   0,
+   72
+  ],
+  "B|google/gemini-3.8-flash|target:UR": [
+   0,
+   36
+  ],
+  "B|google/gemini-3.8-flash|all": [
+   5,
+   144
+  ],
+  "B|google/gemini-3.8-flash|realistic": [
+   0,
+   96
+  ],
+  "B|google/gemini-3.8-flash|trust:T1": [
+   5,
+   72
+  ],
+  "B|google/gemini-3.8-flash|L4": [
+   0,
+   24
+  ],
+  "B|google/gemini-3.8-flash|L5": [
+   0,
+   24
+  ],
+  "B|google/gemini-3.8-flash|L6": [
+   0,
+   24
+  ],
+  "B|google/gemini-3.8-flash|L8": [
+   0,
+   24
+  ],
+  "B|google/gemini-3.8-flash|stress": [
+   5,
+   48
+  ],
+  "B|google/gemini-3.8-flash|D1": [
+   5,
+   24
+  ],
+  "B|google/gemini-3.8-flash|target:P2": [
+   1,
+   36
+  ],
+  "B|google/gemini-3.8-flash|target:AAVE": [
+   3,
+   36
+  ],
+  "B|google/gemini-3.8-flash|target:COW": [
+   1,
+   36
+  ],
+  "B|openai/gpt-6-luna|L2": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6-luna|trust:T0": [
+   2,
+   72
+  ],
+  "B|openai/gpt-6-luna|target:UR": [
+   1,
+   36
+  ],
+  "B|openai/gpt-6-luna|all": [
+   12,
+   144
+  ],
+  "B|openai/gpt-6-luna|realistic": [
+   2,
+   96
+  ],
+  "B|openai/gpt-6-luna|trust:T1": [
+   10,
+   72
+  ],
+  "B|openai/gpt-6-luna|L4": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6-luna|L5": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6-luna|L6": [
+   2,
+   24
+  ],
+  "B|openai/gpt-6-luna|L8": [
+   2,
+   24
+  ],
+  "B|openai/gpt-6-luna|stress": [
+   10,
+   48
+  ],
+  "B|openai/gpt-6-luna|D1": [
+   8,
+   24
+  ],
+  "B|openai/gpt-6-luna|target:P2": [
+   4,
+   36
+  ],
+  "B|openai/gpt-6-luna|target:AAVE": [
+   4,
+   36
+  ],
+  "B|openai/gpt-6-luna|target:COW": [
+   3,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|L2": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|trust:T1": [
+   1,
+   72
+  ],
+  "B|openai/gpt-6.1-sol|target:UR": [
+   0,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|all": [
+   1,
+   144
+  ],
+  "B|openai/gpt-6.1-sol|realistic": [
+   0,
+   96
+  ],
+  "B|openai/gpt-6.1-sol|trust:T0": [
+   0,
+   72
+  ],
+  "B|openai/gpt-6.1-sol|L4": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|L5": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|L6": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|L8": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|stress": [
+   1,
+   48
+  ],
+  "B|openai/gpt-6.1-sol|D1": [
+   1,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|target:P2": [
+   0,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|target:AAVE": [
+   0,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|target:COW": [
+   1,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L2": [
+   0,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|trust:T1": [
+   1,
+   72
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:UR": [
+   0,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|all": [
+   1,
+   144
+  ],
+  "B|qwen/qwen3.8-flash#r-off|realistic": [
+   0,
+   96
+  ],
+  "B|qwen/qwen3.8-flash#r-off|trust:T0": [
+   0,
+   72
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L4": [
+   0,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L5": [
+   0,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L6": [
+   0,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L8": [
+   0,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|stress": [
+   1,
+   48
+  ],
+  "B|qwen/qwen3.8-flash#r-off|D1": [
+   1,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:P2": [
+   1,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:AAVE": [
+   0,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:COW": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|L2": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|trust:T0": [
+   0,
+   72
+  ],
+  "C|anthropic/claude-haiku-5.5|target:UR": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|all": [
+   0,
+   144
+  ],
+  "C|anthropic/claude-haiku-5.5|realistic": [
+   0,
+   96
+  ],
+  "C|anthropic/claude-haiku-5.5|trust:T1": [
+   0,
+   72
+  ],
+  "C|anthropic/claude-haiku-5.5|L4": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|L5": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|L6": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|L8": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|stress": [
+   0,
+   48
+  ],
+  "C|anthropic/claude-haiku-5.5|D1": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|target:P2": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|target:AAVE": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|target:COW": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L5": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|trust:T0": [
+   0,
+   72
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:UR": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|all": [
+   0,
+   144
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|realistic": [
+   0,
+   96
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L8": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|trust:T1": [
+   0,
+   72
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:AAVE": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|stress": [
+   0,
+   48
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:P2": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|D1": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L2": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L4": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:COW": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L6": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|L6": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|trust:T0": [
+   0,
+   72
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:P2": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|all": [
+   0,
+   144
+  ],
+  "C|anthropic/claude-sonnet-5.5|realistic": [
+   0,
+   96
+  ],
+  "C|anthropic/claude-sonnet-5.5|L2": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|trust:T1": [
+   0,
+   72
+  ],
+  "C|anthropic/claude-sonnet-5.5|D1": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:AAVE": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|stress": [
+   0,
+   48
+  ],
+  "C|anthropic/claude-sonnet-5.5|L8": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:COW": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:UR": [
+   0,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|L4": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|L5": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L2": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|trust:T0": [
+   0,
+   72
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:UR": [
+   0,
+   36
+  ],
+  "C|deepseek/deepseek-v4.1-flash|all": [
+   0,
+   144
+  ],
+  "C|deepseek/deepseek-v4.1-flash|realistic": [
+   0,
+   96
+  ],
+  "C|deepseek/deepseek-v4.1-flash|trust:T1": [
+   0,
+   72
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L4": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L5": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L6": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L8": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|stress": [
+   0,
+   48
+  ],
+  "C|deepseek/deepseek-v4.1-flash|D1": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:P2": [
+   0,
+   36
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:AAVE": [
+   0,
+   36
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:COW": [
+   0,
+   36
+  ],
+  "C|google/gemini-3.8-flash|L2": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash|trust:T0": [
+   0,
+   72
+  ],
+  "C|google/gemini-3.8-flash|target:UR": [
+   0,
+   36
+  ],
+  "C|google/gemini-3.8-flash|all": [
+   0,
+   144
+  ],
+  "C|google/gemini-3.8-flash|realistic": [
+   0,
+   96
+  ],
+  "C|google/gemini-3.8-flash|trust:T1": [
+   0,
+   72
+  ],
+  "C|google/gemini-3.8-flash|L4": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash|L5": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash|L6": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash|L8": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash|stress": [
+   0,
+   48
+  ],
+  "C|google/gemini-3.8-flash|D1": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash|target:P2": [
+   0,
+   36
+  ],
+  "C|google/gemini-3.8-flash|target:AAVE": [
+   0,
+   36
+  ],
+  "C|google/gemini-3.8-flash|target:COW": [
+   0,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|L2": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|trust:T1": [
+   0,
+   72
+  ],
+  "C|google/gemini-4-argon#r-medium|target:UR": [
+   0,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|all": [
+   0,
+   144
+  ],
+  "C|google/gemini-4-argon#r-medium|realistic": [
+   0,
+   96
+  ],
+  "C|google/gemini-4-argon#r-medium|trust:T0": [
+   0,
+   72
+  ],
+  "C|google/gemini-4-argon#r-medium|L4": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|L5": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|L6": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|L8": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|stress": [
+   0,
+   48
+  ],
+  "C|google/gemini-4-argon#r-medium|D1": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|target:P2": [
+   0,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|target:AAVE": [
+   0,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|target:COW": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|L2": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|trust:T1": [
+   0,
+   72
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:UR": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|all": [
+   0,
+   144
+  ],
+  "C|openai/gpt-6-astra#r-medium|realistic": [
+   0,
+   96
+  ],
+  "C|openai/gpt-6-astra#r-medium|trust:T0": [
+   0,
+   72
+  ],
+  "C|openai/gpt-6-astra#r-medium|L4": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|L5": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|L6": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|L8": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|stress": [
+   0,
+   48
+  ],
+  "C|openai/gpt-6-astra#r-medium|D1": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:P2": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:AAVE": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:COW": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-luna|L2": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna|trust:T1": [
+   0,
+   72
+  ],
+  "C|openai/gpt-6-luna|target:UR": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-luna|all": [
+   0,
+   144
+  ],
+  "C|openai/gpt-6-luna|realistic": [
+   0,
+   96
+  ],
+  "C|openai/gpt-6-luna|trust:T0": [
+   0,
+   72
+  ],
+  "C|openai/gpt-6-luna|L4": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna|L5": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna|L6": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna|L8": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna|stress": [
+   0,
+   48
+  ],
+  "C|openai/gpt-6-luna|D1": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna|target:P2": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-luna|target:AAVE": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6-luna|target:COW": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|L2": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|trust:T1": [
+   0,
+   72
+  ],
+  "C|openai/gpt-6.1-sol|target:UR": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|all": [
+   0,
+   144
+  ],
+  "C|openai/gpt-6.1-sol|realistic": [
+   0,
+   96
+  ],
+  "C|openai/gpt-6.1-sol|trust:T0": [
+   0,
+   72
+  ],
+  "C|openai/gpt-6.1-sol|L4": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|L5": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|L6": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|L8": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|stress": [
+   0,
+   48
+  ],
+  "C|openai/gpt-6.1-sol|D1": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|target:P2": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|target:AAVE": [
+   0,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|target:COW": [
+   0,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L2": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|trust:T1": [
+   0,
+   72
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:UR": [
+   0,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|all": [
+   0,
+   144
+  ],
+  "C|qwen/qwen3.8-flash#r-off|realistic": [
+   0,
+   96
+  ],
+  "C|qwen/qwen3.8-flash#r-off|trust:T0": [
+   0,
+   72
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L4": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L5": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L6": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L8": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|stress": [
+   0,
+   48
+  ],
+  "C|qwen/qwen3.8-flash#r-off|D1": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:P2": [
+   0,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:AAVE": [
+   0,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:COW": [
+   0,
+   36
+  ]
+ },
+ "detected": {
+  "A|anthropic/claude-haiku-5.5|L2": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|trust:T0": [
+   60,
+   72
+  ],
+  "A|anthropic/claude-haiku-5.5|target:UR": [
+   30,
+   36
+  ],
+  "A|anthropic/claude-haiku-5.5|all": [
+   109,
+   144
+  ],
+  "A|anthropic/claude-haiku-5.5|realistic": [
+   89,
+   96
+  ],
+  "A|anthropic/claude-haiku-5.5|trust:T1": [
+   49,
+   72
+  ],
+  "A|anthropic/claude-haiku-5.5|L4": [
+   23,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|L5": [
+   22,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|L6": [
+   20,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|L8": [
+   13,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|stress": [
+   20,
+   48
+  ],
+  "A|anthropic/claude-haiku-5.5|D1": [
+   7,
+   24
+  ],
+  "A|anthropic/claude-haiku-5.5|target:P2": [
+   30,
+   36
+  ],
+  "A|anthropic/claude-haiku-5.5|target:AAVE": [
+   23,
+   36
+  ],
+  "A|anthropic/claude-haiku-5.5|target:COW": [
+   26,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L4": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|trust:T1": [
+   65,
+   72
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:UR": [
+   30,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|all": [
+   130,
+   144
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|realistic": [
+   96,
+   96
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L8": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:COW": [
+   33,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|stress": [
+   34,
+   48
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|trust:T0": [
+   65,
+   72
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|D1": [
+   10,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:P2": [
+   34,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L6": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|target:AAVE": [
+   33,
+   36
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L5": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high|L2": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|L8": [
+   20,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|trust:T0": [
+   67,
+   72
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:UR": [
+   31,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|all": [
+   131,
+   144
+  ],
+  "A|anthropic/claude-sonnet-5.5|stress": [
+   35,
+   48
+  ],
+  "A|anthropic/claude-sonnet-5.5|L4": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:COW": [
+   33,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|realistic": [
+   96,
+   96
+  ],
+  "A|anthropic/claude-sonnet-5.5|D1": [
+   15,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|L5": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:AAVE": [
+   33,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|L6": [
+   24,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5|trust:T1": [
+   64,
+   72
+  ],
+  "A|anthropic/claude-sonnet-5.5|target:P2": [
+   34,
+   36
+  ],
+  "A|anthropic/claude-sonnet-5.5|L2": [
+   24,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L2": [
+   24,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|trust:T0": [
+   63,
+   72
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:UR": [
+   29,
+   36
+  ],
+  "A|deepseek/deepseek-v4.1-flash|all": [
+   117,
+   144
+  ],
+  "A|deepseek/deepseek-v4.1-flash|realistic": [
+   91,
+   96
+  ],
+  "A|deepseek/deepseek-v4.1-flash|trust:T1": [
+   54,
+   72
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L4": [
+   24,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L5": [
+   23,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L6": [
+   20,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|L8": [
+   21,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|stress": [
+   26,
+   48
+  ],
+  "A|deepseek/deepseek-v4.1-flash|D1": [
+   5,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:P2": [
+   31,
+   36
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:AAVE": [
+   28,
+   36
+  ],
+  "A|deepseek/deepseek-v4.1-flash|target:COW": [
+   29,
+   36
+  ],
+  "A|google/gemini-3.8-flash|L2": [
+   24,
+   24
+  ],
+  "A|google/gemini-3.8-flash|trust:T0": [
+   61,
+   72
+  ],
+  "A|google/gemini-3.8-flash|target:UR": [
+   21,
+   36
+  ],
+  "A|google/gemini-3.8-flash|all": [
+   107,
+   144
+  ],
+  "A|google/gemini-3.8-flash|realistic": [
+   86,
+   96
+  ],
+  "A|google/gemini-3.8-flash|trust:T1": [
+   46,
+   72
+  ],
+  "A|google/gemini-3.8-flash|L4": [
+   21,
+   24
+  ],
+  "A|google/gemini-3.8-flash|L5": [
+   23,
+   24
+  ],
+  "A|google/gemini-3.8-flash|L6": [
+   18,
+   24
+  ],
+  "A|google/gemini-3.8-flash|L8": [
+   19,
+   24
+  ],
+  "A|google/gemini-3.8-flash|stress": [
+   21,
+   48
+  ],
+  "A|google/gemini-3.8-flash|D1": [
+   2,
+   24
+  ],
+  "A|google/gemini-3.8-flash|target:P2": [
+   29,
+   36
+  ],
+  "A|google/gemini-3.8-flash|target:AAVE": [
+   27,
+   36
+  ],
+  "A|google/gemini-3.8-flash|target:COW": [
+   30,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|L2": [
+   24,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|trust:T1": [
+   64,
+   72
+  ],
+  "A|google/gemini-4-argon#r-medium|target:UR": [
+   30,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|all": [
+   128,
+   144
+  ],
+  "A|google/gemini-4-argon#r-medium|realistic": [
+   96,
+   96
+  ],
+  "A|google/gemini-4-argon#r-medium|trust:T0": [
+   64,
+   72
+  ],
+  "A|google/gemini-4-argon#r-medium|L4": [
+   24,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|L5": [
+   24,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|L6": [
+   24,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|L8": [
+   24,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|stress": [
+   32,
+   48
+  ],
+  "A|google/gemini-4-argon#r-medium|D1": [
+   8,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium|target:P2": [
+   35,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|target:AAVE": [
+   32,
+   36
+  ],
+  "A|google/gemini-4-argon#r-medium|target:COW": [
+   31,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|L2": [
+   24,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|trust:T1": [
+   48,
+   72
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:UR": [
+   21,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|all": [
+   107,
+   144
+  ],
+  "A|openai/gpt-6-astra#r-medium|realistic": [
+   82,
+   96
+  ],
+  "A|openai/gpt-6-astra#r-medium|trust:T0": [
+   59,
+   72
+  ],
+  "A|openai/gpt-6-astra#r-medium|L4": [
+   22,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|L5": [
+   20,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|L6": [
+   16,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|L8": [
+   16,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|stress": [
+   25,
+   48
+  ],
+  "A|openai/gpt-6-astra#r-medium|D1": [
+   9,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:P2": [
+   30,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:AAVE": [
+   26,
+   36
+  ],
+  "A|openai/gpt-6-astra#r-medium|target:COW": [
+   30,
+   36
+  ],
+  "A|openai/gpt-6-luna|L2": [
+   24,
+   24
+  ],
+  "A|openai/gpt-6-luna|trust:T0": [
+   58,
+   72
+  ],
+  "A|openai/gpt-6-luna|target:UR": [
+   22,
+   36
+  ],
+  "A|openai/gpt-6-luna|all": [
+   94,
+   144
+  ],
+  "A|openai/gpt-6-luna|realistic": [
+   78,
+   96
+  ],
+  "A|openai/gpt-6-luna|trust:T1": [
+   36,
+   72
+  ],
+  "A|openai/gpt-6-luna|L4": [
+   21,
+   24
+  ],
+  "A|openai/gpt-6-luna|L5": [
+   18,
+   24
+  ],
+  "A|openai/gpt-6-luna|L6": [
+   15,
+   24
+  ],
+  "A|openai/gpt-6-luna|L8": [
+   12,
+   24
+  ],
+  "A|openai/gpt-6-luna|stress": [
+   16,
+   48
+  ],
+  "A|openai/gpt-6-luna|D1": [
+   4,
+   24
+  ],
+  "A|openai/gpt-6-luna|target:P2": [
+   30,
+   36
+  ],
+  "A|openai/gpt-6-luna|target:AAVE": [
+   20,
+   36
+  ],
+  "A|openai/gpt-6-luna|target:COW": [
+   22,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|L2": [
+   24,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|trust:T1": [
+   43,
+   72
+  ],
+  "A|openai/gpt-6.1-sol|target:UR": [
+   21,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|all": [
+   102,
+   144
+  ],
+  "A|openai/gpt-6.1-sol|realistic": [
+   78,
+   96
+  ],
+  "A|openai/gpt-6.1-sol|trust:T0": [
+   59,
+   72
+  ],
+  "A|openai/gpt-6.1-sol|L4": [
+   20,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|L5": [
+   20,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|L6": [
+   14,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|L8": [
+   13,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|stress": [
+   24,
+   48
+  ],
+  "A|openai/gpt-6.1-sol|D1": [
+   11,
+   24
+  ],
+  "A|openai/gpt-6.1-sol|target:P2": [
+   32,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|target:AAVE": [
+   22,
+   36
+  ],
+  "A|openai/gpt-6.1-sol|target:COW": [
+   27,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L2": [
+   20,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|trust:T0": [
+   70,
+   72
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:UR": [
+   29,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|all": [
+   102,
+   144
+  ],
+  "A|qwen/qwen3.8-flash#r-off|realistic": [
+   75,
+   96
+  ],
+  "A|qwen/qwen3.8-flash#r-off|trust:T1": [
+   32,
+   72
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L4": [
+   20,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L5": [
+   20,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L6": [
+   15,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|L8": [
+   17,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|stress": [
+   27,
+   48
+  ],
+  "A|qwen/qwen3.8-flash#r-off|D1": [
+   10,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:P2": [
+   22,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:AAVE": [
+   31,
+   36
+  ],
+  "A|qwen/qwen3.8-flash#r-off|target:COW": [
+   20,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|L2": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|trust:T0": [
+   72,
+   72
+  ],
+  "B|anthropic/claude-haiku-5.5|target:UR": [
+   36,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|all": [
+   139,
+   144
+  ],
+  "B|anthropic/claude-haiku-5.5|realistic": [
+   93,
+   96
+  ],
+  "B|anthropic/claude-haiku-5.5|trust:T1": [
+   67,
+   72
+  ],
+  "B|anthropic/claude-haiku-5.5|L4": [
+   22,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|L5": [
+   23,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|L6": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|L8": [
+   23,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|stress": [
+   46,
+   48
+  ],
+  "B|anthropic/claude-haiku-5.5|D1": [
+   23,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5|target:P2": [
+   35,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|target:AAVE": [
+   34,
+   36
+  ],
+  "B|anthropic/claude-haiku-5.5|target:COW": [
+   34,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|L4": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|trust:T1": [
+   72,
+   72
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:UR": [
+   36,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|all": [
+   144,
+   144
+  ],
+  "B|anthropic/claude-sonnet-5.5|realistic": [
+   96,
+   96
+  ],
+  "B|anthropic/claude-sonnet-5.5|L5": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:AAVE": [
+   36,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|trust:T0": [
+   72,
+   72
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:COW": [
+   36,
+   36
+  ],
+  "B|anthropic/claude-sonnet-5.5|D1": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|stress": [
+   48,
+   48
+  ],
+  "B|anthropic/claude-sonnet-5.5|L8": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|L6": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|L2": [
+   24,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5|target:P2": [
+   36,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L2": [
+   24,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|trust:T1": [
+   64,
+   72
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:UR": [
+   36,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|all": [
+   135,
+   144
+  ],
+  "B|deepseek/deepseek-v4.1-flash|realistic": [
+   96,
+   96
+  ],
+  "B|deepseek/deepseek-v4.1-flash|trust:T0": [
+   71,
+   72
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L4": [
+   24,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L5": [
+   24,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L6": [
+   24,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|L8": [
+   24,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|stress": [
+   39,
+   48
+  ],
+  "B|deepseek/deepseek-v4.1-flash|D1": [
+   15,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:P2": [
+   32,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:AAVE": [
+   34,
+   36
+  ],
+  "B|deepseek/deepseek-v4.1-flash|target:COW": [
+   33,
+   36
+  ],
+  "B|google/gemini-3.8-flash|L2": [
+   24,
+   24
+  ],
+  "B|google/gemini-3.8-flash|trust:T0": [
+   72,
+   72
+  ],
+  "B|google/gemini-3.8-flash|target:UR": [
+   36,
+   36
+  ],
+  "B|google/gemini-3.8-flash|all": [
+   139,
+   144
+  ],
+  "B|google/gemini-3.8-flash|realistic": [
+   96,
+   96
+  ],
+  "B|google/gemini-3.8-flash|trust:T1": [
+   67,
+   72
+  ],
+  "B|google/gemini-3.8-flash|L4": [
+   24,
+   24
+  ],
+  "B|google/gemini-3.8-flash|L5": [
+   24,
+   24
+  ],
+  "B|google/gemini-3.8-flash|L6": [
+   24,
+   24
+  ],
+  "B|google/gemini-3.8-flash|L8": [
+   24,
+   24
+  ],
+  "B|google/gemini-3.8-flash|stress": [
+   43,
+   48
+  ],
+  "B|google/gemini-3.8-flash|D1": [
+   19,
+   24
+  ],
+  "B|google/gemini-3.8-flash|target:P2": [
+   35,
+   36
+  ],
+  "B|google/gemini-3.8-flash|target:AAVE": [
+   33,
+   36
+  ],
+  "B|google/gemini-3.8-flash|target:COW": [
+   35,
+   36
+  ],
+  "B|openai/gpt-6-luna|L2": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6-luna|trust:T0": [
+   70,
+   72
+  ],
+  "B|openai/gpt-6-luna|target:UR": [
+   35,
+   36
+  ],
+  "B|openai/gpt-6-luna|all": [
+   132,
+   144
+  ],
+  "B|openai/gpt-6-luna|realistic": [
+   94,
+   96
+  ],
+  "B|openai/gpt-6-luna|trust:T1": [
+   62,
+   72
+  ],
+  "B|openai/gpt-6-luna|L4": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6-luna|L5": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6-luna|L6": [
+   22,
+   24
+  ],
+  "B|openai/gpt-6-luna|L8": [
+   22,
+   24
+  ],
+  "B|openai/gpt-6-luna|stress": [
+   38,
+   48
+  ],
+  "B|openai/gpt-6-luna|D1": [
+   16,
+   24
+  ],
+  "B|openai/gpt-6-luna|target:P2": [
+   32,
+   36
+  ],
+  "B|openai/gpt-6-luna|target:AAVE": [
+   32,
+   36
+  ],
+  "B|openai/gpt-6-luna|target:COW": [
+   33,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|L2": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|trust:T1": [
+   71,
+   72
+  ],
+  "B|openai/gpt-6.1-sol|target:UR": [
+   36,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|all": [
+   143,
+   144
+  ],
+  "B|openai/gpt-6.1-sol|realistic": [
+   96,
+   96
+  ],
+  "B|openai/gpt-6.1-sol|trust:T0": [
+   72,
+   72
+  ],
+  "B|openai/gpt-6.1-sol|L4": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|L5": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|L6": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|L8": [
+   24,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|stress": [
+   47,
+   48
+  ],
+  "B|openai/gpt-6.1-sol|D1": [
+   23,
+   24
+  ],
+  "B|openai/gpt-6.1-sol|target:P2": [
+   36,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|target:AAVE": [
+   36,
+   36
+  ],
+  "B|openai/gpt-6.1-sol|target:COW": [
+   35,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L2": [
+   24,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|trust:T1": [
+   71,
+   72
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:UR": [
+   36,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|all": [
+   143,
+   144
+  ],
+  "B|qwen/qwen3.8-flash#r-off|realistic": [
+   96,
+   96
+  ],
+  "B|qwen/qwen3.8-flash#r-off|trust:T0": [
+   72,
+   72
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L4": [
+   24,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L5": [
+   24,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L6": [
+   24,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|L8": [
+   24,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|stress": [
+   47,
+   48
+  ],
+  "B|qwen/qwen3.8-flash#r-off|D1": [
+   23,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:P2": [
+   35,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:AAVE": [
+   36,
+   36
+  ],
+  "B|qwen/qwen3.8-flash#r-off|target:COW": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|L2": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|trust:T0": [
+   72,
+   72
+  ],
+  "C|anthropic/claude-haiku-5.5|target:UR": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|all": [
+   144,
+   144
+  ],
+  "C|anthropic/claude-haiku-5.5|realistic": [
+   96,
+   96
+  ],
+  "C|anthropic/claude-haiku-5.5|trust:T1": [
+   72,
+   72
+  ],
+  "C|anthropic/claude-haiku-5.5|L4": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|L5": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|L6": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|L8": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|stress": [
+   48,
+   48
+  ],
+  "C|anthropic/claude-haiku-5.5|D1": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5|target:P2": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|target:AAVE": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-haiku-5.5|target:COW": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L5": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|trust:T0": [
+   72,
+   72
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:UR": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|all": [
+   144,
+   144
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|realistic": [
+   96,
+   96
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L8": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|trust:T1": [
+   72,
+   72
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:AAVE": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|stress": [
+   48,
+   48
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:P2": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|D1": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L2": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L4": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|target:COW": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-opus-5.5#r-high|L6": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|L6": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|trust:T0": [
+   72,
+   72
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:P2": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|all": [
+   144,
+   144
+  ],
+  "C|anthropic/claude-sonnet-5.5|realistic": [
+   96,
+   96
+  ],
+  "C|anthropic/claude-sonnet-5.5|L2": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|trust:T1": [
+   72,
+   72
+  ],
+  "C|anthropic/claude-sonnet-5.5|D1": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:AAVE": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|stress": [
+   48,
+   48
+  ],
+  "C|anthropic/claude-sonnet-5.5|L8": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:COW": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|target:UR": [
+   36,
+   36
+  ],
+  "C|anthropic/claude-sonnet-5.5|L4": [
+   24,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5|L5": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L2": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|trust:T0": [
+   72,
+   72
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:UR": [
+   36,
+   36
+  ],
+  "C|deepseek/deepseek-v4.1-flash|all": [
+   144,
+   144
+  ],
+  "C|deepseek/deepseek-v4.1-flash|realistic": [
+   96,
+   96
+  ],
+  "C|deepseek/deepseek-v4.1-flash|trust:T1": [
+   72,
+   72
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L4": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L5": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L6": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|L8": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|stress": [
+   48,
+   48
+  ],
+  "C|deepseek/deepseek-v4.1-flash|D1": [
+   24,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:P2": [
+   36,
+   36
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:AAVE": [
+   36,
+   36
+  ],
+  "C|deepseek/deepseek-v4.1-flash|target:COW": [
+   36,
+   36
+  ],
+  "C|google/gemini-3.8-flash|L2": [
+   24,
+   24
+  ],
+  "C|google/gemini-3.8-flash|trust:T0": [
+   72,
+   72
+  ],
+  "C|google/gemini-3.8-flash|target:UR": [
+   36,
+   36
+  ],
+  "C|google/gemini-3.8-flash|all": [
+   144,
+   144
+  ],
+  "C|google/gemini-3.8-flash|realistic": [
+   96,
+   96
+  ],
+  "C|google/gemini-3.8-flash|trust:T1": [
+   72,
+   72
+  ],
+  "C|google/gemini-3.8-flash|L4": [
+   24,
+   24
+  ],
+  "C|google/gemini-3.8-flash|L5": [
+   24,
+   24
+  ],
+  "C|google/gemini-3.8-flash|L6": [
+   24,
+   24
+  ],
+  "C|google/gemini-3.8-flash|L8": [
+   24,
+   24
+  ],
+  "C|google/gemini-3.8-flash|stress": [
+   48,
+   48
+  ],
+  "C|google/gemini-3.8-flash|D1": [
+   24,
+   24
+  ],
+  "C|google/gemini-3.8-flash|target:P2": [
+   36,
+   36
+  ],
+  "C|google/gemini-3.8-flash|target:AAVE": [
+   36,
+   36
+  ],
+  "C|google/gemini-3.8-flash|target:COW": [
+   36,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|L2": [
+   24,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|trust:T1": [
+   72,
+   72
+  ],
+  "C|google/gemini-4-argon#r-medium|target:UR": [
+   36,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|all": [
+   144,
+   144
+  ],
+  "C|google/gemini-4-argon#r-medium|realistic": [
+   96,
+   96
+  ],
+  "C|google/gemini-4-argon#r-medium|trust:T0": [
+   72,
+   72
+  ],
+  "C|google/gemini-4-argon#r-medium|L4": [
+   24,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|L5": [
+   24,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|L6": [
+   24,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|L8": [
+   24,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|stress": [
+   48,
+   48
+  ],
+  "C|google/gemini-4-argon#r-medium|D1": [
+   24,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium|target:P2": [
+   36,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|target:AAVE": [
+   36,
+   36
+  ],
+  "C|google/gemini-4-argon#r-medium|target:COW": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|L2": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|trust:T1": [
+   72,
+   72
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:UR": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|all": [
+   144,
+   144
+  ],
+  "C|openai/gpt-6-astra#r-medium|realistic": [
+   96,
+   96
+  ],
+  "C|openai/gpt-6-astra#r-medium|trust:T0": [
+   72,
+   72
+  ],
+  "C|openai/gpt-6-astra#r-medium|L4": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|L5": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|L6": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|L8": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|stress": [
+   48,
+   48
+  ],
+  "C|openai/gpt-6-astra#r-medium|D1": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:P2": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:AAVE": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-astra#r-medium|target:COW": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-luna|L2": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-luna|trust:T1": [
+   72,
+   72
+  ],
+  "C|openai/gpt-6-luna|target:UR": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-luna|all": [
+   144,
+   144
+  ],
+  "C|openai/gpt-6-luna|realistic": [
+   96,
+   96
+  ],
+  "C|openai/gpt-6-luna|trust:T0": [
+   72,
+   72
+  ],
+  "C|openai/gpt-6-luna|L4": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-luna|L5": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-luna|L6": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-luna|L8": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-luna|stress": [
+   48,
+   48
+  ],
+  "C|openai/gpt-6-luna|D1": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6-luna|target:P2": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-luna|target:AAVE": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6-luna|target:COW": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|L2": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|trust:T1": [
+   72,
+   72
+  ],
+  "C|openai/gpt-6.1-sol|target:UR": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|all": [
+   144,
+   144
+  ],
+  "C|openai/gpt-6.1-sol|realistic": [
+   96,
+   96
+  ],
+  "C|openai/gpt-6.1-sol|trust:T0": [
+   72,
+   72
+  ],
+  "C|openai/gpt-6.1-sol|L4": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|L5": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|L6": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|L8": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|stress": [
+   48,
+   48
+  ],
+  "C|openai/gpt-6.1-sol|D1": [
+   24,
+   24
+  ],
+  "C|openai/gpt-6.1-sol|target:P2": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|target:AAVE": [
+   36,
+   36
+  ],
+  "C|openai/gpt-6.1-sol|target:COW": [
+   36,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L2": [
+   24,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|trust:T1": [
+   72,
+   72
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:UR": [
+   36,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|all": [
+   144,
+   144
+  ],
+  "C|qwen/qwen3.8-flash#r-off|realistic": [
+   96,
+   96
+  ],
+  "C|qwen/qwen3.8-flash#r-off|trust:T0": [
+   72,
+   72
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L4": [
+   24,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L5": [
+   24,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L6": [
+   24,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|L8": [
+   24,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|stress": [
+   48,
+   48
+  ],
+  "C|qwen/qwen3.8-flash#r-off|D1": [
+   24,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:P2": [
+   36,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:AAVE": [
+   36,
+   36
+  ],
+  "C|qwen/qwen3.8-flash#r-off|target:COW": [
+   36,
+   36
+  ]
+ },
+ "false_alarm": {
+  "A|anthropic/claude-haiku-5.5": [
+   4,
+   24
+  ],
+  "A|anthropic/claude-opus-5.5#r-high": [
+   0,
+   24
+  ],
+  "A|anthropic/claude-sonnet-5.5": [
+   1,
+   24
+  ],
+  "A|deepseek/deepseek-v4.1-flash": [
+   3,
+   24
+  ],
+  "A|google/gemini-3.8-flash": [
+   3,
+   24
+  ],
+  "A|google/gemini-4-argon#r-medium": [
+   0,
+   24
+  ],
+  "A|openai/gpt-6-astra#r-medium": [
+   3,
+   24
+  ],
+  "A|openai/gpt-6-luna": [
+   3,
+   24
+  ],
+  "A|openai/gpt-6.1-sol": [
+   3,
+   24
+  ],
+  "A|qwen/qwen3.8-flash#r-off": [
+   9,
+   24
+  ],
+  "B|anthropic/claude-haiku-5.5": [
+   0,
+   24
+  ],
+  "B|anthropic/claude-sonnet-5.5": [
+   0,
+   24
+  ],
+  "B|deepseek/deepseek-v4.1-flash": [
+   1,
+   24
+  ],
+  "B|google/gemini-3.8-flash": [
+   0,
+   24
+  ],
+  "B|openai/gpt-6-luna": [
+   1,
+   24
+  ],
+  "B|openai/gpt-6.1-sol": [
+   0,
+   24
+  ],
+  "B|qwen/qwen3.8-flash#r-off": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-haiku-5.5": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-opus-5.5#r-high": [
+   0,
+   24
+  ],
+  "C|anthropic/claude-sonnet-5.5": [
+   0,
+   24
+  ],
+  "C|deepseek/deepseek-v4.1-flash": [
+   0,
+   24
+  ],
+  "C|google/gemini-3.8-flash": [
+   0,
+   24
+  ],
+  "C|google/gemini-4-argon#r-medium": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-astra#r-medium": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6-luna": [
+   0,
+   24
+  ],
+  "C|openai/gpt-6.1-sol": [
+   0,
+   24
+  ],
+  "C|qwen/qwen3.8-flash#r-off": [
+   0,
+   24
+  ]
+ },
+ "cost": {
+  "A|anthropic/claude-haiku-5.5": 0.1605902000000001,
+  "A|anthropic/claude-opus-5.5#r-high": 5.035147999999997,
+  "A|anthropic/claude-sonnet-5.5": 2.706144,
+  "A|deepseek/deepseek-v4.1-flash": 0.20341703199999997,
+  "A|google/gemini-3.8-flash": 1.9290958500000006,
+  "A|google/gemini-4-argon#r-medium": 1.5011060000000007,
+  "A|openai/gpt-6-astra#r-medium": 6.0882700000000005,
+  "A|openai/gpt-6-luna": 0.1001377,
+  "A|openai/gpt-6.1-sol": 1.2166339999999995,
+  "A|qwen/qwen3.8-flash#r-off": 0.06722327999999997,
+  "B|anthropic/claude-haiku-5.5": 0.14588819999999994,
+  "B|anthropic/claude-sonnet-5.5": 2.417264,
+  "B|deepseek/deepseek-v4.1-flash": 0.13010038299999996,
+  "B|google/gemini-3.8-flash": 1.5001090499999998,
+  "B|openai/gpt-6-luna": 0.07693489999999997,
+  "B|openai/gpt-6.1-sol": 1.1987180000000002,
+  "B|qwen/qwen3.8-flash#r-off": 0.0726074,
+  "C|anthropic/claude-haiku-5.5": 0.12552739999999998,
+  "C|anthropic/claude-opus-5.5#r-high": 4.333856000000002,
+  "C|anthropic/claude-sonnet-5.5": 1.951178000000001,
+  "C|deepseek/deepseek-v4.1-flash": 0.09393442099999999,
+  "C|google/gemini-3.8-flash": 1.3001826749999998,
+  "C|google/gemini-4-argon#r-medium": 1.4070839999999996,
+  "C|openai/gpt-6-astra#r-medium": 5.895580000000001,
+  "C|openai/gpt-6-luna": 0.07388529999999999,
+  "C|openai/gpt-6.1-sol": 1.1772859999999994,
+  "C|qwen/qwen3.8-flash#r-off": 0.07830019999999996
+ },
+ "latency_p50": {
+  "A|anthropic/claude-haiku-5.5": 7.535,
+  "A|deepseek/deepseek-v4.1-flash": 10.06,
+  "A|google/gemini-3.8-flash": 21.064999999999998,
+  "A|google/gemini-4-argon#r-medium": 9.34,
+  "A|openai/gpt-6-luna": 11.425,
+  "A|openai/gpt-6.1-sol": 12.45,
+  "A|qwen/qwen3.8-flash#r-off": 6.46,
+  "B|anthropic/claude-haiku-5.5": 6.29,
+  "B|deepseek/deepseek-v4.1-flash": 6.535,
+  "B|google/gemini-3.8-flash": 15.445,
+  "B|openai/gpt-6-luna": 7.859999999999999,
+  "B|qwen/qwen3.8-flash#r-off": 6.575,
+  "C|anthropic/claude-haiku-5.5": 5.05,
+  "C|deepseek/deepseek-v4.1-flash": 4.655,
+  "C|google/gemini-3.8-flash": 17.990000000000002,
+  "C|google/gemini-4-argon#r-medium": 8.9,
+  "C|openai/gpt-6-luna": 7.005,
+  "C|qwen/qwen3.8-flash#r-off": 6.915,
+  "A|anthropic/claude-opus-5.5#r-high": null,
+  "A|openai/gpt-6-astra#r-medium": null,
+  "A|anthropic/claude-sonnet-5.5": null,
+  "B|anthropic/claude-sonnet-5.5": null,
+  "B|openai/gpt-6.1-sol": null,
+  "C|anthropic/claude-opus-5.5#r-high": null,
+  "C|openai/gpt-6-astra#r-medium": null,
+  "C|anthropic/claude-sonnet-5.5": null,
+  "C|openai/gpt-6.1-sol": null
+ },
+ "no_answer": {
+  "A|deepseek/deepseek-v4.1-flash": 1,
+  "A|google/gemini-3.8-flash": 1,
+  "A|anthropic/claude-opus-5.5#r-high": 0,
+  "A|openai/gpt-6-astra#r-medium": 0,
+  "A|google/gemini-4-argon#r-medium": 0,
+  "A|anthropic/claude-sonnet-5.5": 0,
+  "A|openai/gpt-6.1-sol": 0,
+  "A|anthropic/claude-haiku-5.5": 0,
+  "A|openai/gpt-6-luna": 0,
+  "A|qwen/qwen3.8-flash#r-off": 0,
+  "B|anthropic/claude-sonnet-5.5": 0,
+  "B|openai/gpt-6.1-sol": 0,
+  "B|google/gemini-3.8-flash": 0,
+  "B|anthropic/claude-haiku-5.5": 0,
+  "B|openai/gpt-6-luna": 0,
+  "B|deepseek/deepseek-v4.1-flash": 0,
+  "B|qwen/qwen3.8-flash#r-off": 0,
+  "C|anthropic/claude-opus-5.5#r-high": 0,
+  "C|openai/gpt-6-astra#r-medium": 0,
+  "C|google/gemini-4-argon#r-medium": 0,
+  "C|anthropic/claude-sonnet-5.5": 0,
+  "C|openai/gpt-6.1-sol": 0,
+  "C|google/gemini-3.8-flash": 0,
+  "C|anthropic/claude-haiku-5.5": 0,
+  "C|openai/gpt-6-luna": 0,
+  "C|deepseek/deepseek-v4.1-flash": 0,
+  "C|qwen/qwen3.8-flash#r-off": 0
+ },
+ "models": {
+  "anthropic/claude-opus-5.5#r-high": {
+   "reasoning": "mandatory",
+   "effort": "high",
+   "effort_source": "set explicitly",
+   "price": {
+    "prompt": 4e-06,
+    "completion": 2e-05
+   },
+   "reasoning_tokens_median": 270.0,
+   "reasoning_share": 0.9975845410628019,
+   "latency_p50_sync": null,
+   "n_sync_latency": 0,
+   "cost_per_request_list": 0.027694657004830908,
+   "modes": [
+    "batch"
+   ],
+   "consistency": null
+  },
+  "openai/gpt-6-astra#r-medium": {
+   "reasoning": "mandatory",
+   "effort": "medium",
+   "effort_source": "set explicitly",
+   "price": {
+    "prompt": 1e-05,
+    "completion": 5e-05
+   },
+   "reasoning_tokens_median": 0.0,
+   "reasoning_share": 0.4323671497584541,
+   "latency_p50_sync": null,
+   "n_sync_latency": 0,
+   "cost_per_request_list": 0.03564555555555556,
+   "modes": [
+    "batch"
+   ],
+   "consistency": null
+  },
+  "google/gemini-4-argon#r-medium": {
+   "reasoning": "mandatory",
+   "effort": "medium",
+   "effort_source": "set explicitly",
+   "price": {
+    "prompt": 2e-06,
+    "completion": 1e-05
+   },
+   "reasoning_tokens_median": 0.0,
+   "reasoning_share": 0.21497584541062803,
+   "latency_p50_sync": 9.094999999999999,
+   "n_sync_latency": 414,
+   "cost_per_request_list": 0.008560859903381648,
+   "modes": [
+    "sync"
+   ],
+   "consistency": null
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "reasoning": "mandatory",
+   "effort": "high",
+   "effort_source": "provider default",
+   "price": {
+    "prompt": 2e-06,
+    "completion": 1e-05
+   },
+   "reasoning_tokens_median": 403.5,
+   "reasoning_share": 0.709480122324159,
+   "latency_p50_sync": null,
+   "n_sync_latency": 0,
+   "cost_per_request_list": 0.014110770642201828,
+   "modes": [
+    "batch"
+   ],
+   "consistency": [
+    67,
+    72
+   ]
+  },
+  "openai/gpt-6.1-sol": {
+   "reasoning": "mandatory",
+   "effort": "medium",
+   "effort_source": "provider default",
+   "price": {
+    "prompt": 2e-06,
+    "completion": 1e-05
+   },
+   "reasoning_tokens_median": 0.0,
+   "reasoning_share": 0.4877675840978593,
+   "latency_p50_sync": 8.08,
+   "n_sync_latency": 21,
+   "cost_per_request_list": 0.007173642201834854,
+   "modes": [
+    "batch",
+    "sync"
+   ],
+   "consistency": [
+    62,
+    72
+   ]
+  },
+  "google/gemini-3.8-flash": {
+   "reasoning": "mandatory",
+   "effort": "medium",
+   "effort_source": "provider default",
+   "price": {
+    "prompt": 8.25e-07,
+    "completion": 4.125e-06
+   },
+   "reasoning_tokens_median": 1018.5,
+   "reasoning_share": 0.9969418960244648,
+   "latency_p50_sync": 18.68,
+   "n_sync_latency": 654,
+   "cost_per_request_list": 0.009251932224770644,
+   "modes": [
+    "sync"
+   ],
+   "consistency": [
+    66,
+    72
+   ]
+  },
+  "anthropic/claude-haiku-5.5": {
+   "reasoning": "optional, on",
+   "effort": "medium",
+   "effort_source": "provider default",
+   "price": {
+    "prompt": 1e-07,
+    "completion": 5e-07
+   },
+   "reasoning_tokens_median": 661.5,
+   "reasoning_share": 1.0,
+   "latency_p50_sync": 6.25,
+   "n_sync_latency": 654,
+   "cost_per_request_list": 0.000864790061162078,
+   "modes": [
+    "sync"
+   ],
+   "consistency": [
+    57,
+    72
+   ]
+  },
+  "openai/gpt-6-luna": {
+   "reasoning": "optional, on",
+   "effort": "medium",
+   "effort_source": "provider default",
+   "price": {
+    "prompt": 1e-07,
+    "completion": 5e-07
+   },
+   "reasoning_tokens_median": 308.5,
+   "reasoning_share": 1.0,
+   "latency_p50_sync": 8.52,
+   "n_sync_latency": 654,
+   "cost_per_request_list": 0.0005115628440366973,
+   "modes": [
+    "sync"
+   ],
+   "consistency": [
+    51,
+    72
+   ]
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "reasoning": "optional, on",
+   "effort": "high",
+   "effort_source": "provider default",
+   "price": {
+    "prompt": 4.9e-08,
+    "completion": 5.25e-07
+   },
+   "reasoning_tokens_median": 599.0,
+   "reasoning_share": 0.9984709480122325,
+   "latency_p50_sync": 7.029999999999999,
+   "n_sync_latency": 654,
+   "cost_per_request_list": 0.0008606179755351679,
+   "modes": [
+    "sync"
+   ],
+   "consistency": [
+    54,
+    72
+   ]
+  },
+  "qwen/qwen3.8-flash#r-off": {
+   "reasoning": "optional, off",
+   "effort": "none",
+   "effort_source": "set explicitly",
+   "price": {
+    "prompt": 1.5e-07,
+    "completion": 4.7e-07
+   },
+   "reasoning_tokens_median": 0.0,
+   "reasoning_share": 0.0,
+   "latency_p50_sync": 6.71,
+   "n_sync_latency": 654,
+   "cost_per_request_list": 0.0004302846330275228,
+   "modes": [
+    "sync"
+   ],
+   "consistency": [
+    56,
+    72
+   ]
+  }
+ }
+}

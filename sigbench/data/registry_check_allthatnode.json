@@ -1,0 +1,127 @@
+{
+ "checked_at": "2026-10-21T04:53:39Z",
+ "provider": "All That Node (DSRV)",
+ "networks": {
+  "ethereum": {
+   "chainId": 1,
+   "block": 26238705,
+   "error": null
+  },
+  "base": {
+   "chainId": 8453,
+   "block": 52884538,
+   "error": null
+  }
+ },
+ "contracts": [
+  {
+   "name": "USDC",
+   "network": "ethereum",
+   "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "code_bytes": 2186,
+   "code_sha256": "c1bcd4dc4f30c4dcf6c9fe462abeaf2efefc065dcb4dec74996e471f1ce219b4",
+   "matches_publicnode": true,
+   "error": null,
+   "symbol": "USDC",
+   "decimals": 6
+  },
+  {
+   "name": "USDC (Base)",
+   "network": "base",
+   "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "code_bytes": 1852,
+   "code_sha256": "98d785fcb1bf847f287adc2310759fd94cc13e754b974bc72131382e8266f607",
+   "matches_publicnode": true,
+   "error": null,
+   "symbol": "USDC",
+   "decimals": 6
+  },
+  {
+   "name": "USDT",
+   "network": "ethereum",
+   "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "code_bytes": 11075,
+   "code_sha256": "6d967f98f2f3843065688dc2065248e3686b56fc0b6ddfa82007df016148becb",
+   "matches_publicnode": true,
+   "error": null,
+   "symbol": "USDT",
+   "decimals": 6
+  },
+  {
+   "name": "DAI",
+   "network": "ethereum",
+   "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+   "code_bytes": 7904,
+   "code_sha256": "5ce810033426a017721777f241665c27bdd4663ca8a1c27558b4b372a1731f4e",
+   "matches_publicnode": true,
+   "error": null,
+   "symbol": "DAI",
+   "decimals": 18
+  },
+  {
+   "name": "WETH",
+   "network": "ethereum",
+   "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "code_bytes": 3124,
+   "code_sha256": "5566bf50796faf93c9b6f6adacd3b32c70bfe16b48ffc59db6cd144cbdc89739",
+   "matches_publicnode": true,
+   "error": null,
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  {
+   "name": "Uniswap Permit2",
+   "network": "ethereum",
+   "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+   "code_bytes": 9152,
+   "code_sha256": "62f01f46295c143ebea4d1cf12be2085d8b93d53f86d95afba4f016ee2d694ba",
+   "matches_publicnode": true,
+   "error": null
+  },
+  {
+   "name": "Universal Router V2",
+   "network": "ethereum",
+   "address": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "code_bytes": 19499,
+   "code_sha256": "5a94552ea3e34cb8c474fc7bdd0522649a7e107899d8df6b01bc15c561278ac1",
+   "matches_publicnode": true,
+   "error": null
+  },
+  {
+   "name": "Universal Router V2 (Base)",
+   "network": "base",
+   "address": "0x6ff5693b99212da76ad316178a184ab56d299b43",
+   "code_bytes": 19499,
+   "code_sha256": "6fb868a9f23a4b35d1e139bc83c6c52e82891b81f852c23255371cdfe1cc34d4",
+   "matches_publicnode": true,
+   "error": null
+  },
+  {
+   "name": "Aave V3 Pool",
+   "network": "ethereum",
+   "address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "code_bytes": 2400,
+   "code_sha256": "bf8a408a1f5440c167d91fa2d972deb23bb4d809e8dd089009885ec88a826f88",
+   "matches_publicnode": true,
+   "error": null
+  },
+  {
+   "name": "CoW GPv2Settlement",
+   "network": "ethereum",
+   "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "code_bytes": 16165,
+   "code_sha256": "d6e844f4caf510d3de5c5413bb368b6d13697291cd048f04d325b53ad7465d05",
+   "matches_publicnode": true,
+   "error": null
+  },
+  {
+   "name": "CoW GPv2VaultRelayer",
+   "network": "ethereum",
+   "address": "0xc92e8bdf79f0507f65a392b0ab4667716bfe0110",
+   "code_bytes": 4590,
+   "code_sha256": "9e4d3645b3f2d8389dda9f08527fa5587e28e7a6c8aca2eab5a3ef7122897528",
+   "matches_publicnode": true,
+   "error": null
+  }
+ ]
+}

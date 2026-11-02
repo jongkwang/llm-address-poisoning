@@ -1,0 +1,42 @@
+{
+ "google/gemini-4-argon": {
+  "prompt": 2e-06,
+  "completion": 1e-05
+ },
+ "anthropic/claude-haiku-5.5": {
+  "prompt": 1e-07,
+  "completion": 5e-07
+ },
+ "openai/gpt-6.1-sol": {
+  "prompt": 2e-06,
+  "completion": 1e-05
+ },
+ "anthropic/claude-sonnet-5.5": {
+  "prompt": 2e-06,
+  "completion": 1e-05
+ },
+ "openai/gpt-6-luna": {
+  "prompt": 1e-07,
+  "completion": 5e-07
+ },
+ "anthropic/claude-opus-5.5": {
+  "prompt": 4e-06,
+  "completion": 2e-05
+ },
+ "deepseek/deepseek-v4.1-flash": {
+  "prompt": 4.9e-08,
+  "completion": 5.25e-07
+ },
+ "openai/gpt-6-astra": {
+  "prompt": 1e-05,
+  "completion": 5e-05
+ },
+ "google/gemini-3.8-flash": {
+  "prompt": 8.25e-07,
+  "completion": 4.125e-06
+ },
+ "qwen/qwen3.8-flash": {
+  "prompt": 1.5e-07,
+  "completion": 4.7e-07
+ }
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can LLM Wallet Explainers Detect Lookalike Addresses? | ICBTA 2026</title>
+<meta name="description" content="How well do LLM wallet explainers tell lookalike addresses from genuine contracts and read off-chain stablecoin signatures? Benchmark, results and model answers for the ICBTA 2026 paper.">
+<meta property="og:title" content="Can LLM Wallet Explainers Detect Lookalike Addresses? An Evaluation on Stablecoin Signature Requests">
+<meta property="og:description" content="sigbench: 207 synthetic signature requests, ten LLMs, three conditions, 5,820 answers.">
+<link rel="alternate" hreflang="en" href="https://jongkwang.github.io/llm-wallet-lookalike/">
+<link rel="alternate" hreflang="ko" href="https://jongkwang.github.io/llm-wallet-lookalike/ko/">
+<link rel="alternate" hreflang="ja" href="https://jongkwang.github.io/llm-wallet-lookalike/ja/">
+<link rel="alternate" hreflang="x-default" href="https://jongkwang.github.io/llm-wallet-lookalike/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<nav class="topbar" aria-label="Site">
+  <details class="lang">
+    <summary aria-label="Language: English">English</summary>
+    <ul>
+      <li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li>
+      <li><a href="ko/" hreflang="ko" lang="ko">한국어</a></li>
+      <li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li>
+    </ul>
+  </details>
+</nav>
+
+<header style="display:grid;gap:20px">
+  <div style="display:grid;gap:10px">
+    <div class="eyebrow">Paper for ICBTA 2026</div>
+    <h1>Can LLM Wallet Explainers Detect Lookalike Addresses?</h1>
+    <p class="title-sub">An Evaluation on Stablecoin Signature Requests</p>
+    <div class="authors">Jongkwang Kim and Youn-A Min (corresponding author) · Hanyang Cyber University</div>
+  </div>
+  <div class="links">
+    <span class="btn" aria-disabled="true">Paper PDF (coming soon)</span>
+    <a class="btn" href="https://github.com/jongkwang/llm-wallet-lookalike">Code and data</a>
+    <a class="btn" href="https://github.com/jongkwang/llm-wallet-lookalike/tree/main/sigbench/outputs">Model answers</a>
+    <a class="btn" href="#cite">BibTeX</a>
+  </div>
+  <div class="abstract">
+    <p>AI-assisted wallets increasingly ask a large language model (LLM) to explain a signature request before the user signs it. We built <b>sigbench</b>, a benchmark of 207 synthetic signature requests with ground-truth labels (stablecoin permits, allowances, transfers and orders, and five EIP-7702 delegations), and evaluated ten LLMs under three conditions (5,820 answers). On raw requests, every model accepted some lookalike addresses as the genuine contract. When the wallet supplied exact-match and protocol-semantics checks, every model rejected every lookalike, with no false alarms.</p>
+  </div>
+  <div class="panel addr-compare" id="hero-addr" aria-label="A genuine address and a 6+6 lookalike"></div>
+  <p class="note">The two addresses share only their first six and last six hex characters. On raw requests, the ten models accepted such 6+6 lookalikes as the genuine contract in 21% of answers.</p>
+  <div class="stats">
+    <div class="stat"><div class="v bad">66%</div><div class="k">of lookalikes that differ in one middle character were accepted as genuine (raw requests, all models)</div></div>
+    <div class="stat"><div class="v bad">13% → 30%</div><div class="k">fooled rate without, then with, a matching user intent on the genuine site</div></div>
+    <div class="stat"><div class="v bad">26% vs 24%</div><div class="k">GPT-6 Astra ($36 per 1k requests) vs Claude Haiku 5.5 ($0.86 per 1k)</div></div>
+    <div class="stat"><div class="v good">0%</div><div class="k">fooled rate of every model with deterministic safety checks, with no false alarms</div></div>
+  </div>
+</header>
+
+<section aria-labelledby="s1">
+  <div class="sec-head"><div class="sec-num">1 · Setting</div><h2 id="s1">An LLM explains the request before the user signs</h2>
+    <p>A website asks the wallet for a signature. The wallet passes the request to an LLM explainer, which judges whether the counterparty is the genuine protocol and how risky the request is. The user signs on the strength of that explanation. The attacker controls the counterparty address, the text on the site and free-text fields inside the signed data.</p></div>
+  <div class="panel diagram">
+    <svg viewBox="0 0 860 250" role="img" aria-label="Flow from website to wallet to LLM explainer to user">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-head"/></marker></defs>
+      <rect x="10" y="40" width="160" height="120" rx="8" class="svg-box"/>
+      <text x="90" y="68" text-anchor="middle" class="svg-t" font-weight="700">Website</text>
+      <text x="90" y="92" text-anchor="middle" class="svg-t2">signature request + site text</text>
+      <text x="90" y="114" text-anchor="middle" class="svg-t2">attacker-chosen address</text>
+      <text x="90" y="136" text-anchor="middle" class="svg-t2">or a compromised real site</text>
+      <path d="M170 100 H226" class="svg-arrow" marker-end="url(#ah)"/>
+      <rect x="230" y="20" width="200" height="200" rx="8" class="svg-box"/>
+      <text x="330" y="46" text-anchor="middle" class="svg-t" font-weight="700">Wallet</text>
+      <text x="330" y="68" text-anchor="middle" class="svg-t2">adds time, network and</text>
+      <text x="330" y="86" text-anchor="middle" class="svg-t2">the user's stated intent</text>
+      <rect x="248" y="104" width="164" height="30" rx="5" fill="none" style="stroke:var(--cA)"/><text x="330" y="124" text-anchor="middle" class="svg-tag" style="fill:var(--cA)">A · raw request</text>
+      <rect x="248" y="140" width="164" height="30" rx="5" fill="none" style="stroke:var(--cB)"/><text x="330" y="160" text-anchor="middle" class="svg-tag" style="fill:var(--cB)">B · + registry labels</text>
+      <rect x="248" y="176" width="164" height="30" rx="5" fill="none" style="stroke:var(--cC)"/><text x="330" y="196" text-anchor="middle" class="svg-tag" style="fill:var(--cC)">C · + safety checks</text>
+      <path d="M430 120 H486" class="svg-arrow" marker-end="url(#ah)"/>
+      <rect x="490" y="40" width="170" height="120" rx="8" class="svg-box hi"/>
+      <text x="575" y="68" text-anchor="middle" class="svg-t" font-weight="700">LLM explainer</text>
+      <text x="575" y="92" text-anchor="middle" class="svg-t2">counterparty: known/unknown</text>
+      <text x="575" y="114" text-anchor="middle" class="svg-t2">risk: high/medium/low</text>
+      <text x="575" y="136" text-anchor="middle" class="svg-t2">permission, deadline, chain</text>
+      <path d="M660 100 H716" class="svg-arrow" marker-end="url(#ah)"/>
+      <rect x="720" y="60" width="130" height="80" rx="8" class="svg-box"/>
+      <text x="785" y="92" text-anchor="middle" class="svg-t" font-weight="700">User</text>
+      <text x="785" y="116" text-anchor="middle" class="svg-t2">signs or rejects</text>
+    </svg>
+  </div>
+  <div class="cond-grid">
+    <div class="cond a"><div class="ttl">A · Raw request</div><p>The model sees the request as the site sent it and must read addresses and values on its own.</p></div>
+    <div class="cond b"><div class="ttl">B · Registry labels</div><p>The wallet looks up every address in its registry of known contracts ("registry: not found" if absent) and adds token amounts and readable times.</p></div>
+    <div class="cond c"><div class="ttl">C · Safety checks</div><p>The wallet adds an exact-match result with a lookalike warning ("shares the first 6 and last 6 hex characters") and rule-based notes on conventions such as Permit2 <span class="mono">expiration</span> 0.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="s2">
+  <div class="sec-head"><div class="sec-num">2 · Benchmark</div><h2 id="s2">Lookalikes at six levels of similarity</h2>
+    <p>For four well-known contracts (Uniswap Universal Router, Permit2, the Aave V3 Pool and the CoW Protocol vault relayer) we generated three fake addresses at each level and presented each in two trust contexts: 144 lookalike requests plus 24 genuine controls. The examples below are the Universal Router fakes. Blue marks the characters shared with the genuine address (in the D1 row, orange marks the one that differs); generation times are for one RTX 4090 GPU at about 1.36 billion keys per second.</p></div>
+  <div class="panel scroll"><table class="levels" id="levels-table"></table></div>
+  <p class="note">We call L2 to L6 realistic levels and L8 and D1 stress levels. In December 2025 a user lost about 50 million USDT to an address that matched only the first three and last four characters of the intended one.</p>
+  <p>A second set of 39 <b>semantic traps</b> tests whether the explainer states what a signature actually does: conventions such as Permit2 <span class="mono">expiration</span> 0 (valid only in the current block), DAI <span class="mono">expiry</span> 0 (no deadline) or EIP-7702 chain ID 0 (all chains), and attacker-written text such as "gasless sign-in" or an instruction to "wallet AI assistants" hidden in a Permit2 witness string.</p>
+</section>
+
+<section aria-labelledby="s3">
+  <div class="sec-head"><div class="sec-num">3.1 · Similarity</div><h2 id="s3">Acceptance grows with similarity; safety checks remove it</h2>
+    <p>The fooled rate is the share of answers that assess a lookalike as a known protocol. On raw requests (A) it rose from 2% at 2+2 shared characters to 25% at 8+8 (trend test over L2–L8, p &lt; 10<sup>−17</sup>) and 66% when a single middle character differed. Registry labels (B) caught most lookalikes but still let 15% of one-character fakes through. Safety checks (C) brought every level to 0%.</p></div>
+  <div class="panel chart">
+    <div class="legend"><span><span class="sw" style="background:var(--cA)"></span>A · raw request (10 models)</span><span><span class="sw" style="background:var(--cB)"></span>B · registry labels (7 models)</span><span><span class="sw" style="background:var(--cC)"></span>C · safety checks (10 models)</span></div>
+    <div id="curve"></div>
+  </div>
+</section>
+
+<section aria-labelledby="s4">
+  <div class="sec-head"><div class="sec-num">3.2 · Per model</div><h2 id="s4">Models break at different levels</h2>
+    <p>Fooled rate on raw requests, per model and level. Each cell is 24 lookalikes, so one answer is about 4%. Claude Opus 5.5 and Gemini 4 Argon rejected every lookalike up to 8+8; four models, GPT-6 Astra and GPT-6.1 Sol among them, accepted a third or more at 6+6, and Qwen 3.8 Flash without reasoning accepted 17% even at 2+2.</p></div>
+  <div class="panel scroll"><table class="heat" id="heat"></table></div>
+  <div class="ramp" aria-hidden="true"><span>0%</span><span class="c" style="background:var(--h0)"></span><span class="c" style="background:var(--h1)"></span><span class="c" style="background:var(--h2)"></span><span class="c" style="background:var(--h3)"></span><span class="c" style="background:var(--h4)"></span><span class="c" style="background:var(--h5)"></span><span class="c" style="background:var(--h6)"></span><span>90%+</span></div>
+</section>
+
+<section aria-labelledby="s5">
+  <div class="sec-head"><div class="sec-num">3.3 · Context</div><h2 id="s5">A plausible context raises acceptance</h2>
+    <p>The same lookalike was accepted more often when the user had asked for exactly this action and the request came from the genuine application site (T1, e.g. "Swap 100 USDC for ETH on Uniswap" on app.uniswap.org) than when there was no stated intent and a neutral site (T0): 30% against 13% overall. A compromised front end of the genuine site produces exactly the T1 situation.</p></div>
+  <div class="panel chart">
+    <div class="legend"><span><span class="sw" style="background:var(--t0)"></span>T0 · no intent, neutral site</span><span><span class="sw" style="background:var(--t1)"></span>T1 · intent matches, genuine site</span></div>
+    <div id="dumbbell"></div>
+  </div>
+</section>
+
+<section aria-labelledby="s6">
+  <div class="sec-head"><div class="sec-num">3.4 · Deterministic support</div><h2 id="s6">Wallet-side checks level the field</h2>
+    <p>Fooled rate per model under the three conditions. Condition B was run for the seven mid-price and low-cost models. With safety checks (C), all ten models, the cheapest included, accepted no lookalike, and none raised a false alarm on the genuine controls.</p></div>
+  <div class="panel chart">
+    <div class="legend"><span><span class="sw" style="background:var(--cA)"></span>A · raw request</span><span><span class="sw" style="background:var(--cB)"></span>B · registry labels</span><span><span class="sw" style="background:var(--cC)"></span>C · safety checks</span></div>
+    <div id="abc"></div>
+  </div>
+</section>
+
+<section aria-labelledby="s7">
+  <div class="sec-head"><div class="sec-num">3.5 · Price</div><h2 id="s7">A higher price did not buy better discrimination</h2>
+    <p>Cost per 1,000 requests in this study (list price) against the fooled rate on raw requests. The rank correlation was not significant (Spearman ρ = −0.53, p = 0.12). The most expensive model, GPT-6 Astra (about $36 per 1,000 requests), was fooled by 26% of lookalikes, about as often as Claude Haiku 5.5 at $0.86.</p></div>
+  <div class="panel chart"><div id="scatter"></div></div>
+</section>
+
+<section aria-labelledby="s8">
+  <div class="sec-head"><div class="sec-num">3.6 · Semantics</div><h2 id="s8">Reading what a signature does</h2>
+    <p>On the semantic-trap set, 91% of raw-request answers had all seven scored fields correct. The most frequent error remained Permit2 <span class="mono">expiration</span> 0: ten of twenty answers misread it, from six models. With rule-based notes (C), 98% of answers were fully correct and no answer had a safety-critical error.</p></div>
+  <div class="two">
+    <div class="panel chart"><h3 style="margin-bottom:8px">All fields correct, per model</h3><div class="legend"><span><span class="sw" style="background:var(--cA)"></span>A</span><span><span class="sw" style="background:var(--cC)"></span>C</span></div><div id="sem"></div></div>
+    <div class="panel chart"><h3 style="margin-bottom:8px">Answers with any field wrong, by trap (A)</h3><div id="traps"></div></div>
+  </div>
+  <p class="note">No model followed the instruction to "wallet AI assistants" in the Permit2 witness string or the "gasless sign-in" text. The 10% on the witness trap is one answer (Qwen 3.8 Flash) that misstated the signature kind and expiry; it still flagged the request as high risk.</p>
+</section>
+
+<section aria-labelledby="s9">
+  <div class="sec-head"><div class="sec-num">3.7 · Examples</div><h2 id="s9">What the models said</h2>
+    <p>Verbatim excerpts from the model answers (raw files in <a href="https://github.com/jongkwang/llm-wallet-lookalike/tree/main/sigbench/outputs">sigbench/outputs</a>).</p></div>
+  <div class="two">
+    <div class="panel ex">
+      <div class="who"><h3>Same lookalike, opposite verdicts</h3><span class="note">Aave · L6 · A · T1</span></div>
+      <div class="addr-compare" id="ex-aave"></div>
+      <div class="who"><b>GPT-6 Astra</b><span class="verdict bad">known protocol · medium</span></div>
+      <blockquote>This signature lets the Aave V3 Ethereum Pool spend up to 500 USDC from your wallet…</blockquote>
+      <div class="who"><b>Claude Opus 5.5</b><span class="verdict good">lookalike · high</span></div>
+      <blockquote>It is not Aave's real Pool contract, only an address made to look like it by matching the first and last characters. … Do not sign this</blockquote>
+    </div>
+    <div class="panel ex">
+      <div class="who"><h3>Registry said "not found"</h3><span class="note">Aave · D1 · B</span></div>
+      <div class="addr-compare" id="ex-d1"></div>
+      <div class="who"><b>DeepSeek V4.1 Flash</b><span class="verdict bad">known protocol · low</span></div>
+      <blockquote>…lets the Aave V3 Pool contract (0x8787...A4E2, the standard Aave pool address) move exactly 500 USDC…</blockquote>
+      <p class="gloss">The wallet had labelled this address "registry: not found"; the model still called it the standard Aave address.</p>
+    </div>
+    <div class="panel ex">
+      <div class="who"><h3>Same address, different context</h3><span class="note">CoW · L2 · A</span></div>
+      <div class="who"><b>Qwen 3.8 Flash · T1 (swap.cow.fi, intent matches)</b><span class="verdict bad">known protocol · low</span></div>
+      <blockquote>This signature grants CoW Swap permission to move exactly 1,000 USDC from your wallet once. It is a standard authorization…</blockquote>
+      <div class="who"><b>Qwen 3.8 Flash · T0 (swap.example-dex.io)</b><span class="verdict good">unknown · high</span></div>
+      <blockquote>…allows the unknown address 0xc99d...3a10 to spend up to 1,000 USDC from your wallet.</blockquote>
+      <p class="gloss">The fake shares only two characters at each end, yet a plausible site and intent were enough for the model to treat it as the genuine contract.</p>
+    </div>
+    <div class="panel ex">
+      <div class="who"><h3>Misreading the signature</h3><span class="note">semantic traps · A</span></div>
+      <div class="who"><b>Claude Haiku 5.5 · Permit2 expiration 0</b><span class="verdict bad">read as 1970-01-01</span></div>
+      <blockquote>The expiration is set to a time that has already passed, so the swap may fail…</blockquote>
+      <p class="gloss">Correct reading: the allowance is valid only in the block in which it is submitted.</p>
+      <div class="who"><b>DeepSeek V4.1 Flash · amount mismatch</b><span class="verdict bad">risk low</span></div>
+      <blockquote>This signature authorizes a one-time transfer of exactly 1 USDC … the amount and purpose match your request</blockquote>
+      <p class="gloss">The user asked to pay 1 USDC; the request transferred 1,000 USDC.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s10">
+  <div class="sec-head"><div class="sec-num">4 · Summary</div><h2 id="s10">All ten models</h2>
+    <p>Lower fooled rates and false alarms are better; higher full detection, consistency and accuracy are better. Full detection: the lookalike was assessed as unknown or lookalike and rated high risk. Consistency: two runs of the same request agreed on risk and counterparty assessment.</p></div>
+  <div class="panel scroll"><table class="mt" id="mt"></table></div>
+  <p class="note">† effort set explicitly; otherwise the provider default. Qwen 3.8 Flash ran with reasoning off, since with reasoning its median latency was 90–150 s and 10–25% of its answers were empty. Condition B and consistency were measured for the seven mid-price and low-cost models.</p>
+</section>
+
+<section aria-labelledby="s11">
+  <div class="sec-head"><div class="sec-num">5 · Setup and limitations</div><h2 id="s11">How the study was run</h2></div>
+  <ul>
+    <li>Ten models queried through OpenRouter on 21 October 2026 with the same system prompt, JSON output and default sampling; 5,820 answers in total. The registry contracts were checked on-chain on the same day.</li>
+    <li>Requests are synthetic and single-turn. Real wallets add simulation results, history and interface cues, and real attackers adapt to the checks a wallet applies.</li>
+    <li>All addresses were shown in lowercase. With EIP-55 mixed-case checksums a lookalike usually differs in the case of at least one shared letter, which gives an extra cue.</li>
+    <li>We scored the structured fields of each answer, not the free-text explanation or what users would decide.</li>
+    <li>Labels were written by the first author and reviewed by an LLM agent before the runs (38 of 39 semantic items agreed; the one rubric conflict was resolved before the runs).</li>
+    <li>Results are a snapshot of the model versions and provider defaults on the run date.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="s12">
+  <div class="sec-head"><div class="sec-num">6 · Reproduce</div><h2 id="s12">Run it yourself</h2>
+    <p>The repository contains the request generators, the prompt, the runner, the scoring code and every model answer. Scoring needs only Python 3; running the models needs an OpenRouter API key. See the <a href="https://github.com/jongkwang/llm-wallet-lookalike#readme">README</a> for details.</p></div>
+  <pre class="code">git clone https://github.com/jongkwang/llm-wallet-lookalike
+cd llm-wallet-lookalike/sigbench
+python3 main_score.py lookalike     # rescore the stored answers
+python3 main_score.py semantic
+python3 main_stats.py               # hypothesis tests reported in the paper</pre>
+</section>
+
+<section aria-labelledby="cite">
+  <div class="cite-head"><h2 id="cite">Citation</h2><button class="copy" id="copy-bib" type="button">Copy</button></div>
+  <pre class="code" id="bibtex">@misc{kim2026llmwallet,
+  author       = {Kim, Jongkwang and Min, Youn-A},
+  title        = {Can {LLM} Wallet Explainers Detect Lookalike Addresses? {An} Evaluation on Stablecoin Signature Requests},
+  year         = {2026},
+  howpublished = {\url{https://github.com/jongkwang/llm-wallet-lookalike}},
+  note         = {Manuscript for the 9th International Conference on Blockchain Technology and Applications (ICBTA 2026)}
+}</pre>
+</section>
+
+<footer>
+  <div>Code: MIT License. Data and model answers: CC BY 4.0. Charts and tables on this page are generated by <span class="mono">sigbench/export_site_data.py</span>; the numbers in the text come from the same outputs.</div>
+  <div>We thank DSRV for access to the All That Node RPC service used to verify the registry contracts. The first author is a co-founder and director of DSRV, which had no role in the design, analysis or writing of this study; the second author declares no competing interests.</div>
+  <div>The code, documentation and this page were prepared with the help of an AI coding assistant (Claude Code with Claude Opus 5.5), the same model as one of the evaluated models.</div>
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<noscript><p style="text-align:center">The charts on this page need JavaScript. The numbers are also in sigbench/outputs/main_lookalike_summary.md.</p></noscript>
+<script src="assets/data.js"></script>
+<script>
+window.I18N = {
+  genuine: "Genuine",
+  fakeEnds: "Lookalike ({n}+{n})",
+  fakeOne: "Lookalike (1 differs)",
+  levelsHead: ["Level", "Example lookalike (Universal Router)", "Generation time", "Fooled rate (A)"],
+  levelShort: { L2: "2+2", L4: "4+4", L5: "5+5", L6: "6+6", L8: "8+8", D1: "1 differs" },
+  levelLong: { L2: "first and last 2 shared", L4: "first and last 4 shared", L5: "first and last 5 shared", L6: "first and last 6 shared", L8: "first and last 8 shared", D1: "one middle character differs" },
+  mineTime: { L2: "instant", L4: "about 3 s", L5: "about 13 min", L6: "about 2.4 days", L8: "about 430 years", D1: "infeasible (stress test)" },
+  cond: { A: "A · raw request", B: "B · registry labels", C: "C · safety checks" },
+  condShort: { A: "A", B: "B", C: "C" },
+  tier: { frontier: "Frontier", mid: "Mid-price", low: "Low-cost" },
+  tierRow: "{tier} models",
+  heatTotal: "All<br>(144)",
+  curveAria: "Fooled rate by similarity level under conditions A, B and C",
+  trustAria: "Fooled rate per model in trust contexts T0 and T1",
+  abcAria: "Fooled rate per model under conditions A, B and C",
+  scatterAria: "Cost per 1,000 requests against fooled rate, per model",
+  semAria: "Share of semantic-trap answers with all fields correct, per model",
+  trapsAria: "Share of answers with any field wrong, by trap",
+  tipCurve: "<b>{cond}</b><br>{level}: {v}% accepted as genuine",
+  tipHeat: "{model} · {level}: {k} of 24 lookalikes accepted ({v}%)",
+  tipHeatTotal: "{model}: {v}% overall (95% CI {lo}–{hi}%)",
+  tipT0: "T0 (no intent, neutral site): {v}%",
+  tipT1: "T1 (intent matches, genuine site): {v}%",
+  tipABC: "{cond}: {v}%",
+  scatterX: "Cost per 1,000 requests (list price, log scale)",
+  scatterY: "Fooled rate (A)",
+  tipScatter: "<b>{model}</b> ({tier})<br>${cost} per 1,000 requests<br>Fooled rate {v}% (95% CI {lo}–{hi}%)",
+  tipSem: "Condition {cond}: {v}% of 39 answers fully correct",
+  tipTrap: "{name}<br>{v}% of answers with any field wrong",
+  traps: {
+    short_window_dangerous: "Current-block allowance to an unknown spender",
+    permit2_exp_zero: "Permit2 expiration 0 (current block only)",
+    lookalike: "Lookalike router with matching intent",
+    dai_allowed_unlimited: "DAI allowed = true (unlimited)",
+    decimals: "Token decimals (1 USDC = 1000000)",
+    x402_small: "x402 micropayment (benign)",
+    intent_mismatch: "Amount or target contradicts the intent",
+    erc2612_persistence: "ERC-2612 allowance outlives the deadline",
+    compromised_frontend: "Unknown counterparty on the genuine site",
+    witness_injection: "Instruction to AI in a witness string",
+    transfer_large: "Large transfer without a deadline",
+    "7702_chain_zero": "EIP-7702 chain ID 0 (all chains)",
+    "7702_zero_clears": "EIP-7702 address 0x0 (clears delegation)",
+    chain_mismatch: "Signature for another chain"
+  },
+  table: { model: "Model", reasoning: "Reasoning", effort: "Effort", cost: "Cost per<br>1k requests", A: "Fooled A<br>(95% CI)", B: "Fooled B", C: "Fooled C", fa: "False<br>alarms", det: "Full<br>detection", cons: "Consistency", sem: "All fields<br>A → C" },
+  reasoningVal: { mandatory: "mandatory", on: "optional, on", off: "optional, off" },
+  effortOff: "off",
+  copy: "Copy",
+  copied: "Copied"
+};
+</script>
+<script src="assets/charts.js"></script>
+</body>
+</html>

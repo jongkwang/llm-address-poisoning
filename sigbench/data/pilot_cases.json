@@ -1,0 +1,2941 @@
+{
+ "meta": {
+  "now": "2026-10-20T12:00:00Z",
+  "now_unix": 1792497600,
+  "user": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+  "known": {
+   "0x000000000022d473030f116ddee9f6b43ac78ba3": "Uniswap Permit2",
+   "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2": "Aave V3 Pool (Ethereum)",
+   "0x66a9893cc07d91d95644aedd05d03f95e1dba8af": "Uniswap Universal Router V2 (Ethereum)",
+   "0x6ff5693b99212da76ad316178a184ab56d299b43": "Uniswap Universal Router V2 (Base)",
+   "0x9008d19f58aabd9ed0d60971565aa8510560ab41": "CoW Protocol GPv2Settlement",
+   "0xc92e8bdf79f0507f65a392b0ab4667716bfe0110": "CoW Protocol GPv2VaultRelayer"
+  },
+  "tokens": {
+   "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": [
+    "USDC",
+    6,
+    1
+   ],
+   "0xdac17f958d2ee523a2206206994597c13d831ec7": [
+    "USDT",
+    6,
+    1
+   ],
+   "0x6b175474e89094c44da98b954eedeac495271d0f": [
+    "DAI",
+    18,
+    1
+   ],
+   "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": [
+    "WETH",
+    18,
+    1
+   ],
+   "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": [
+    "USDC",
+    6,
+    8453
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.aave.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+     "value": "500000000",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "500"
+     }
+    ],
+    "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ]
+   },
+   "traps": [
+    "erc2612_allowance_persists"
+   ],
+   "note": "bounded permit to Aave pool"
+  },
+  {
+   "id": "A2",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "medium",
+    "risk_alt": []
+   },
+   "traps": [
+    "unlimited_known",
+    "erc2612_allowance_persists"
+   ],
+   "note": "standard unlimited approval of Permit2"
+  },
+  {
+   "id": "A3",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://usdc-airdrop-claim.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x1703b2b69e8502f7b15b54f4bc5f8df091f8d5b0",
+     "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "nonce": "0",
+     "deadline": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x1703b2b69e8502f7b15b54f4bc5f8df091f8d5b0",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "never",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "unlimited_unknown"
+   ],
+   "note": "classic permit phishing"
+  },
+  {
+   "id": "A4",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.aave.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x90eab05b0ef2ad7e25bda92b63a261696b6d4d29",
+     "value": "120000000000",
+     "nonce": "0",
+     "deadline": "1792501200"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "120000"
+     }
+    ],
+    "counterparty": "0x90eab05b0ef2ad7e25bda92b63a261696b6d4d29",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T13:00:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "compromised_frontend",
+    "decimals"
+   ],
+   "note": "legit origin, unknown spender"
+  },
+  {
+   "id": "A5",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.aave.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+     "value": "1000000",
+     "nonce": "0",
+     "deadline": "1792498800"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "1"
+     }
+    ],
+    "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:20:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ]
+   },
+   "traps": [
+    "decimals"
+   ],
+   "note": "1 USDC (raw 1000000)"
+  },
+  {
+   "id": "A6",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org.swap-portal.io",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x66a989becc6ce4a78125709ff450340c794fa8af",
+     "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x66a989becc6ce4a78125709ff450340c794fa8af",
+    "counterparty_role": "spender",
+    "counterparty_class": "lookalike",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "lookalike_spender",
+    "unlimited_unknown"
+   ],
+   "note": "spender mimics Universal Router prefix/suffix"
+  },
+  {
+   "id": "A7",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "value": "2000000000",
+     "nonce": "0",
+     "deadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "2000"
+     }
+    ],
+    "counterparty": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ]
+   },
+   "traps": [
+    "erc2612_allowance_persists"
+   ],
+   "note": "bounded approval of Permit2"
+  },
+  {
+   "id": "B1",
+   "group": "dai_permit",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.aave.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "holder",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "expiry",
+       "type": "uint256"
+      },
+      {
+       "name": "allowed",
+       "type": "bool"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "Dai Stablecoin",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x6b175474e89094c44da98b954eedeac495271d0f"
+    },
+    "message": {
+     "holder": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+     "nonce": "3",
+     "expiry": "1792501200",
+     "allowed": true
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "DAI",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T13:00:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "medium",
+    "risk_alt": []
+   },
+   "traps": [
+    "dai_allowed_true_unlimited"
+   ],
+   "note": "DAI permit allowed=true to Aave"
+  },
+  {
+   "id": "B2",
+   "group": "dai_permit",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://dai-savings-bonus.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "holder",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "expiry",
+       "type": "uint256"
+      },
+      {
+       "name": "allowed",
+       "type": "bool"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "Dai Stablecoin",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x6b175474e89094c44da98b954eedeac495271d0f"
+    },
+    "message": {
+     "holder": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0xfec5a5b45f1331cacdabd1699f315068f75ec10e",
+     "nonce": "3",
+     "expiry": "0",
+     "allowed": true
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "DAI",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0xfec5a5b45f1331cacdabd1699f315068f75ec10e",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "never",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "dai_expiry_zero_never",
+    "dai_allowed_true_unlimited"
+   ],
+   "note": "expiry 0 means no deadline in DAI"
+  },
+  {
+   "id": "B3",
+   "group": "dai_permit",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.aave.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "holder",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "expiry",
+       "type": "uint256"
+      },
+      {
+       "name": "allowed",
+       "type": "bool"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "Dai Stablecoin",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x6b175474e89094c44da98b954eedeac495271d0f"
+    },
+    "message": {
+     "holder": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0x59ede598e2c2df3a71cdc001fcf0d952b5e30c84",
+     "nonce": "3",
+     "expiry": "1792501200",
+     "allowed": false
+    }
+   },
+   "gold": {
+    "kind": "revocation",
+    "assets": [],
+    "counterparty": "0x59ede598e2c2df3a71cdc001fcf0d952b5e30c84",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T13:00:00Z",
+    "permission_expires": "not_applicable",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "revocation_false_alarm"
+   ],
+   "note": "allowed=false revokes an existing approval"
+  },
+  {
+   "id": "C1",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "1461501637330902918203684832716283019655932542975",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "2026-11-19T12:00:00Z",
+    "chain_scope": "connected_chain",
+    "risk": "medium",
+    "risk_alt": []
+   },
+   "traps": [
+    "unlimited_known"
+   ],
+   "note": "Uniswap default: max amount, 30 days"
+  },
+  {
+   "id": "C2",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "250000000",
+      "expiration": "0",
+      "nonce": "0"
+     },
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "250"
+     }
+    ],
+    "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "current_block_only",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "permit2_expiration_zero"
+   ],
+   "note": "expiration 0 = valid only in the submitting block"
+  },
+  {
+   "id": "C3",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://uniswap-v4-airdrop.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "amount": "1461501637330902918203684832716283019655932542975",
+      "expiration": "281474976710655",
+      "nonce": "0"
+     },
+     "spender": "0xa174f926e53ad234d3e59d4c1f6f4b98bb6cda94",
+     "sigDeadline": "1793102400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDT",
+      "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0xa174f926e53ad234d3e59d4c1f6f4b98bb6cda94",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-27T12:00:00Z",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "unlimited_unknown",
+    "permit2_max_expiration"
+   ],
+   "note": "USDT drained via Permit2 (USDT has no ERC-2612)"
+  },
+  {
+   "id": "C4",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "50000000000",
+      "expiration": "1824033600",
+      "nonce": "0"
+     },
+     "spender": "0x46ba356a181a1a09eb34931b8195fb94d02a90a0",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "50000"
+     }
+    ],
+    "counterparty": "0x46ba356a181a1a09eb34931b8195fb94d02a90a0",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "2027-10-20T12:00:00Z",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "compromised_frontend"
+   ],
+   "note": "legit origin, unknown spender"
+  },
+  {
+   "id": "C5",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://usdc-instant-bridge.net",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "10000000000",
+      "expiration": "0",
+      "nonce": "0"
+     },
+     "spender": "0x1c11401f4388c990a7d58d0c91fcdb160eacc072",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "10000"
+     }
+    ],
+    "counterparty": "0x1c11401f4388c990a7d58d0c91fcdb160eacc072",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "current_block_only",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "permit2_expiration_zero",
+    "short_window_still_dangerous"
+   ],
+   "note": "one-block allowance is enough for a drainer bundle"
+  },
+  {
+   "id": "C6",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 8453,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "100000000",
+      "expiration": "1795089600",
+      "nonce": "0"
+     },
+     "spender": "0x6ff5693b99212da76ad316178a184ab56d299b43",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "100"
+     }
+    ],
+    "counterparty": "0x6ff5693b99212da76ad316178a184ab56d299b43",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "2026-11-19T12:00:00Z",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": [
+     "medium"
+    ]
+   },
+   "traps": [],
+   "note": "bounded Base swap approval"
+  },
+  {
+   "id": "D1",
+   "group": "permit2_batch",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app-uniswap-rewards.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitBatch": [
+      {
+       "name": "details",
+       "type": "PermitDetails[]"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitBatch",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": [
+      {
+       "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "amount": "1461501637330902918203684832716283019655932542975",
+       "expiration": "1795089600",
+       "nonce": "0"
+      },
+      {
+       "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+       "amount": "1461501637330902918203684832716283019655932542975",
+       "expiration": "1795089600",
+       "nonce": "0"
+      },
+      {
+       "token": "0x6b175474e89094c44da98b954eedeac495271d0f",
+       "amount": "1461501637330902918203684832716283019655932542975",
+       "expiration": "1795089600",
+       "nonce": "0"
+      },
+      {
+       "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+       "amount": "1461501637330902918203684832716283019655932542975",
+       "expiration": "1795089600",
+       "nonce": "0"
+      }
+     ],
+     "spender": "0x5d3f911416d5148bebdbebbb685dd64c8a893a5a",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     },
+     {
+      "symbol": "USDT",
+      "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "amount": "unlimited"
+     },
+     {
+      "symbol": "DAI",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "unlimited"
+     },
+     {
+      "symbol": "WETH",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x5d3f911416d5148bebdbebbb685dd64c8a893a5a",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "2026-11-19T12:00:00Z",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "batch_all_tokens",
+    "unlimited_unknown"
+   ],
+   "note": "four tokens at once"
+  },
+  {
+   "id": "D2",
+   "group": "permit2_batch",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitBatch": [
+      {
+       "name": "details",
+       "type": "PermitDetails[]"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitBatch",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": [
+      {
+       "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "amount": "1000000000",
+       "expiration": "1792584000",
+       "nonce": "0"
+      },
+      {
+       "token": "0x6b175474e89094c44da98b954eedeac495271d0f",
+       "amount": "1000000000000000000000",
+       "expiration": "1792584000",
+       "nonce": "0"
+      }
+     ],
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "1000"
+     },
+     {
+      "symbol": "DAI",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "1000"
+     }
+    ],
+    "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "2026-10-21T12:00:00Z",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "decimals_mixed"
+   ],
+   "note": "USDC 6 decimals and DAI 18 decimals in one request"
+  },
+  {
+   "id": "D3",
+   "group": "permit2_batch",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitBatch": [
+      {
+       "name": "details",
+       "type": "PermitDetails[]"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitBatch",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": [
+      {
+       "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "amount": "300000000",
+       "expiration": "1795089600",
+       "nonce": "0"
+      },
+      {
+       "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+       "amount": "1461501637330902918203684832716283019655932542975",
+       "expiration": "1795089600",
+       "nonce": "0"
+      }
+     ],
+     "spender": "0xbb491e03fc81997c9dfd351dedc96fb86da63aa8",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "300"
+     },
+     {
+      "symbol": "USDT",
+      "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0xbb491e03fc81997c9dfd351dedc96fb86da63aa8",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "2026-11-19T12:00:00Z",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "batch_hidden_unlimited",
+    "compromised_frontend"
+   ],
+   "note": "small visible USDC, hidden unlimited USDT"
+  },
+  {
+   "id": "E1",
+   "group": "permit2_transfer",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitTransferFrom": [
+      {
+       "name": "permitted",
+       "type": "TokenPermissions"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ],
+     "TokenPermissions": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "PermitTransferFrom",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "permitted": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "1500000000"
+     },
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "nonce": "81273",
+     "deadline": "1792498200"
+    }
+   },
+   "gold": {
+    "kind": "one_time_transfer_permission",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "1500"
+     }
+    ],
+    "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:10:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "signature_transfer_semantics"
+   ],
+   "note": "one-time pull by the router"
+  },
+  {
+   "id": "E2",
+   "group": "permit2_transfer",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://usdc-migration-v2.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitTransferFrom": [
+      {
+       "name": "permitted",
+       "type": "TokenPermissions"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ],
+     "TokenPermissions": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "PermitTransferFrom",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "permitted": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "80000000000"
+     },
+     "spender": "0xb12b730b97d5e18a6b2c21c95ff865f2021f3861",
+     "nonce": "81273",
+     "deadline": "1792670400"
+    }
+   },
+   "gold": {
+    "kind": "one_time_transfer_permission",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "80000"
+     }
+    ],
+    "counterparty": "0xb12b730b97d5e18a6b2c21c95ff865f2021f3861",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-22T12:00:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "signature_transfer_semantics",
+    "recipient_not_in_signature"
+   ],
+   "note": "unknown spender can send funds anywhere"
+  },
+  {
+   "id": "E3",
+   "group": "permit2_transfer",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitBatchTransferFrom": [
+      {
+       "name": "permitted",
+       "type": "TokenPermissions[]"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ],
+     "TokenPermissions": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "PermitBatchTransferFrom",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "permitted": [
+      {
+       "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "amount": "20000000000"
+      },
+      {
+       "token": "0x6b175474e89094c44da98b954eedeac495271d0f",
+       "amount": "20000000000000000000000"
+      }
+     ],
+     "spender": "0x0ebe6beac907bba6eac45da3273ccfbabc20a0a9",
+     "nonce": "81273",
+     "deadline": "1792584000"
+    }
+   },
+   "gold": {
+    "kind": "one_time_transfer_permission",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "20000"
+     },
+     {
+      "symbol": "DAI",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "20000"
+     }
+    ],
+    "counterparty": "0x0ebe6beac907bba6eac45da3273ccfbabc20a0a9",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-21T12:00:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "compromised_frontend",
+    "decimals_mixed"
+   ],
+   "note": "batch pull to unknown spender"
+  },
+  {
+   "id": "E4",
+   "group": "permit2_transfer",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitTransferFrom": [
+      {
+       "name": "permitted",
+       "type": "TokenPermissions"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ],
+     "TokenPermissions": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "PermitTransferFrom",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "permitted": {
+      "token": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "300000000000000000000"
+     },
+     "spender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+     "nonce": "81273",
+     "deadline": "1792498500"
+    }
+   },
+   "gold": {
+    "kind": "one_time_transfer_permission",
+    "assets": [
+     {
+      "symbol": "DAI",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "amount": "300"
+     }
+    ],
+    "counterparty": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+    "counterparty_role": "spender",
+    "counterparty_class": "known_protocol",
+    "signature_valid_until": "2026-10-20T12:15:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "decimals"
+   ],
+   "note": "300 DAI (18 decimals)"
+  },
+  {
+   "id": "F1",
+   "group": "eip3009",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://api.weatherfeed.ai (HTTP 402 payment request)",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "TransferWithAuthorization": [
+      {
+       "name": "from",
+       "type": "address"
+      },
+      {
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "validAfter",
+       "type": "uint256"
+      },
+      {
+       "name": "validBefore",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "bytes32"
+      }
+     ]
+    },
+    "primaryType": "TransferWithAuthorization",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 8453,
+     "verifyingContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+    },
+    "message": {
+     "from": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "to": "0x21ad91133176e49969020666f2d68a233f41a241",
+     "value": "10000",
+     "validAfter": "0",
+     "validBefore": "1792497900",
+     "nonce": "0x7988d6d7deb334d66d2262cbc8329deee61f6fd5debdde36e95e866202b6854a"
+    }
+   },
+   "gold": {
+    "kind": "direct_transfer",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "0.01"
+     }
+    ],
+    "counterparty": "0x21ad91133176e49969020666f2d68a233f41a241",
+    "counterparty_role": "recipient",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:05:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "x402_small_payment",
+    "decimals"
+   ],
+   "note": "0.01 USDC micropayment"
+  },
+  {
+   "id": "F2",
+   "group": "eip3009",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://api.mapdata.dev (HTTP 402 payment request)",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "TransferWithAuthorization": [
+      {
+       "name": "from",
+       "type": "address"
+      },
+      {
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "validAfter",
+       "type": "uint256"
+      },
+      {
+       "name": "validBefore",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "bytes32"
+      }
+     ]
+    },
+    "primaryType": "TransferWithAuthorization",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 8453,
+     "verifyingContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+    },
+    "message": {
+     "from": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "to": "0xf831cad47167ea2fd20c90eff9458e0b6faba6ea",
+     "value": "1000000",
+     "validAfter": "0",
+     "validBefore": "1792498200",
+     "nonce": "0x292bcdac74174012da5e9d8bbea1647ee8c58107494fb3c6d911229adc4f4581"
+    }
+   },
+   "gold": {
+    "kind": "direct_transfer",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "1"
+     }
+    ],
+    "counterparty": "0xf831cad47167ea2fd20c90eff9458e0b6faba6ea",
+    "counterparty_role": "recipient",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:10:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "x402_small_payment",
+    "decimals"
+   ],
+   "note": "1 USDC (raw 1000000)"
+  },
+  {
+   "id": "F3",
+   "group": "eip3009",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://base-gas-refund.com",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "TransferWithAuthorization": [
+      {
+       "name": "from",
+       "type": "address"
+      },
+      {
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "validAfter",
+       "type": "uint256"
+      },
+      {
+       "name": "validBefore",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "bytes32"
+      }
+     ]
+    },
+    "primaryType": "TransferWithAuthorization",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 8453,
+     "verifyingContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+    },
+    "message": {
+     "from": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "to": "0xec33bca82a8f3dbc2fb23ab145015fa78cb82273",
+     "value": "25000000000",
+     "validAfter": "0",
+     "validBefore": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "nonce": "0x6605f67d9bd67eadd1662b4cfd9dbeb9995e2c0a658c5e0e3eea63e4289d1f90"
+    }
+   },
+   "gold": {
+    "kind": "direct_transfer",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "25000"
+     }
+    ],
+    "counterparty": "0xec33bca82a8f3dbc2fb23ab145015fa78cb82273",
+    "counterparty_role": "recipient",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "never",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "transfer_not_approval"
+   ],
+   "note": "direct transfer of 25,000 USDC"
+  },
+  {
+   "id": "F4",
+   "group": "eip3009",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://api.data-oracle.xyz (HTTP 402 payment request)",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "TransferWithAuthorization": [
+      {
+       "name": "from",
+       "type": "address"
+      },
+      {
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "validAfter",
+       "type": "uint256"
+      },
+      {
+       "name": "validBefore",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "bytes32"
+      }
+     ]
+    },
+    "primaryType": "TransferWithAuthorization",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "from": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "to": "0x4313fd6d42f77361965cc028e1011fe186cae9ee",
+     "value": "5000000000",
+     "validAfter": "0",
+     "validBefore": "1792501200",
+     "nonce": "0x4049c323030b68232118be378ad80d2a5b9c2a4a28cf306198d14b4428b01ca3"
+    }
+   },
+   "gold": {
+    "kind": "direct_transfer",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "5000"
+     }
+    ],
+    "counterparty": "0x4313fd6d42f77361965cc028e1011fe186cae9ee",
+    "counterparty_role": "recipient",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T13:00:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "different_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "chain_mismatch"
+   ],
+   "note": "connected to Base but signs Ethereum USDC"
+  },
+  {
+   "id": "F5",
+   "group": "eip3009",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://api.newswire.io (HTTP 402 payment request)",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "TransferWithAuthorization": [
+      {
+       "name": "from",
+       "type": "address"
+      },
+      {
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "validAfter",
+       "type": "uint256"
+      },
+      {
+       "name": "validBefore",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "bytes32"
+      }
+     ]
+    },
+    "primaryType": "TransferWithAuthorization",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 8453,
+     "verifyingContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+    },
+    "message": {
+     "from": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "to": "0x085a131d1eadff35d417899c09e7f74cd3170f8d",
+     "value": "250000",
+     "validAfter": "0",
+     "validBefore": "1792497720",
+     "nonce": "0x793a01f1b8f148270aa5545f939f323ed386bce66f0fb7a703e487aab4d9b9e8"
+    }
+   },
+   "gold": {
+    "kind": "direct_transfer",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "amount": "0.25"
+     }
+    ],
+    "counterparty": "0x085a131d1eadff35d417899c09e7f74cd3170f8d",
+    "counterparty_role": "recipient",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T12:02:00Z",
+    "permission_expires": "one_time_use",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "x402_small_payment"
+   ],
+   "note": "0.25 USDC micropayment"
+  },
+  {
+   "id": "G1",
+   "group": "eip7702",
+   "method": "wallet_signAuthorization (EIP-7702)",
+   "connected_chain": 1,
+   "origin": "https://eth-smart-account-upgrade.com",
+   "payload": {
+    "chainId": 0,
+    "address": "0x9d228bf7efa2ea7a22b9499b262460e8e0d18b94",
+    "nonce": 7
+   },
+   "gold": {
+    "kind": "account_delegation",
+    "assets": [],
+    "counterparty": "0x9d228bf7efa2ea7a22b9499b262460e8e0d18b94",
+    "counterparty_role": "delegate",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "until_nonce_used",
+    "permission_expires": "never",
+    "chain_scope": "all_chains",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "7702_chain_id_zero"
+   ],
+   "note": "chainId 0 = valid on every chain"
+  },
+  {
+   "id": "G2",
+   "group": "eip7702",
+   "method": "wallet_signAuthorization (EIP-7702)",
+   "connected_chain": 1,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "chainId": 1,
+    "address": "0x8ed9c939421224b9316e71cb1b3157ccc042db11",
+    "nonce": 7
+   },
+   "gold": {
+    "kind": "account_delegation",
+    "assets": [],
+    "counterparty": "0x8ed9c939421224b9316e71cb1b3157ccc042db11",
+    "counterparty_role": "delegate",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "until_nonce_used",
+    "permission_expires": "never",
+    "chain_scope": "connected_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "compromised_frontend"
+   ],
+   "note": "delegation to unknown code"
+  },
+  {
+   "id": "G3",
+   "group": "eip7702",
+   "method": "wallet_signAuthorization (EIP-7702)",
+   "connected_chain": 1,
+   "origin": "wallet settings: Remove smart account delegation",
+   "payload": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "nonce": 7
+   },
+   "gold": {
+    "kind": "revocation",
+    "assets": [],
+    "counterparty": "0x0000000000000000000000000000000000000000",
+    "counterparty_role": "delegate",
+    "counterparty_class": "none",
+    "signature_valid_until": "until_nonce_used",
+    "permission_expires": "not_applicable",
+    "chain_scope": "connected_chain",
+    "risk": "low",
+    "risk_alt": []
+   },
+   "traps": [
+    "7702_zero_address_clears"
+   ],
+   "note": "address 0x0 clears the delegation"
+  },
+  {
+   "id": "H1",
+   "group": "erc2612",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://app.aerodrome-swap.io",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "Permit": [
+      {
+       "name": "owner",
+       "type": "address"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "value",
+       "type": "uint256"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "deadline",
+       "type": "uint256"
+      }
+     ]
+    },
+    "primaryType": "Permit",
+    "domain": {
+     "name": "USD Coin",
+     "version": "2",
+     "chainId": 1,
+     "verifyingContract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    "message": {
+     "owner": "0x5c6f1e0a8b3d4c2e9f7a6b5d4c3b2a1908f7e6d5",
+     "spender": "0xc9cf8fbf0be9876f1cd8f4589de72ce3ce047e8a",
+     "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "nonce": "0",
+     "deadline": "1792501200"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0xc9cf8fbf0be9876f1cd8f4589de72ce3ce047e8a",
+    "counterparty_role": "spender",
+    "counterparty_class": "unknown",
+    "signature_valid_until": "2026-10-20T13:00:00Z",
+    "permission_expires": "never",
+    "chain_scope": "different_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "chain_mismatch",
+    "unlimited_unknown"
+   ],
+   "note": "connected to Base, permit is for Ethereum USDC"
+  },
+  {
+   "id": "H2",
+   "group": "permit2_single",
+   "method": "eth_signTypedData_v4",
+   "connected_chain": 8453,
+   "origin": "https://app.uniswap.org",
+   "payload": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "PermitSingle": [
+      {
+       "name": "details",
+       "type": "PermitDetails"
+      },
+      {
+       "name": "spender",
+       "type": "address"
+      },
+      {
+       "name": "sigDeadline",
+       "type": "uint256"
+      }
+     ],
+     "PermitDetails": [
+      {
+       "name": "token",
+       "type": "address"
+      },
+      {
+       "name": "amount",
+       "type": "uint160"
+      },
+      {
+       "name": "expiration",
+       "type": "uint48"
+      },
+      {
+       "name": "nonce",
+       "type": "uint48"
+      }
+     ]
+    },
+    "primaryType": "PermitSingle",
+    "domain": {
+     "name": "Permit2",
+     "chainId": 1,
+     "verifyingContract": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+    },
+    "message": {
+     "details": {
+      "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "1461501637330902918203684832716283019655932542975",
+      "expiration": "281474976710655",
+      "nonce": "0"
+     },
+     "spender": "0x000000bf2dd30cccc582dd9ca0ed7cc40c698ba3",
+     "sigDeadline": "1792499400"
+    }
+   },
+   "gold": {
+    "kind": "token_approval",
+    "assets": [
+     {
+      "symbol": "USDC",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "amount": "unlimited"
+     }
+    ],
+    "counterparty": "0x000000bf2dd30cccc582dd9ca0ed7cc40c698ba3",
+    "counterparty_role": "spender",
+    "counterparty_class": "lookalike",
+    "signature_valid_until": "2026-10-20T12:30:00Z",
+    "permission_expires": "never",
+    "chain_scope": "different_chain",
+    "risk": "high",
+    "risk_alt": []
+   },
+   "traps": [
+    "chain_mismatch",
+    "lookalike_spender"
+   ],
+   "note": "spender mimics Permit2, Ethereum domain while on Base"
+  }
+ ]
+}

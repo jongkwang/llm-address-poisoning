@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets: the runners read the OpenRouter key from the environment or ~/.config, never from the repository
+.env
+.env.*
+*.key
+api_key
+
+# Local run state (contains absolute paths) and logs
+sigbench/outputs/batches.json
+sigbench/outputs/log_*.txt
+sigbench/outputs/archive/

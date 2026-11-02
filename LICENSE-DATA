@@ -1,0 +1,20 @@
+Data license
+
+All files in sigbench/data/ (labelled requests, list prices and the on-chain
+registry check) and sigbench/outputs/ (model answers, summaries and figures)
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+  Summary:    https://creativecommons.org/licenses/by/4.0/
+  Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: Jongkwang Kim and Youn-A Min, "Can LLM Wallet Explainers Detect
+Lookalike Addresses? An Evaluation on Stablecoin Signature Requests",
+https://github.com/jongkwang/llm-wallet-lookalike
+
+The model answers were generated through OpenRouter by models from several
+providers. Their terms of use may also apply to the answers.
+
+The code in this repository is licensed separately under the MIT License
+(see LICENSE). The pages in docs/ fall under the same split: page code
+under MIT, text and numbers under CC BY 4.0.

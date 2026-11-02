@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use sigbench or its data, please cite it as below."
+title: "Can LLM Wallet Explainers Detect Lookalike Addresses? An Evaluation on Stablecoin Signature Requests"
+type: software
+authors:
+  - family-names: Kim
+    given-names: Jongkwang
+    affiliation: "Hanyang Cyber University"
+    orcid: "https://orcid.org/0009-0009-9690-0321"
+  - family-names: Min
+    given-names: Youn-A
+    affiliation: "Hanyang Cyber University"
+    orcid: "https://orcid.org/0000-0003-3259-5929"
+repository-code: "https://github.com/jongkwang/llm-wallet-lookalike"
+url: "https://jongkwang.github.io/llm-wallet-lookalike/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - LLM evaluation
+  - wallet security
+  - address poisoning
+  - stablecoins
+  - EIP-712
+  - Permit2
+preferred-citation:
+  type: unpublished
+  title: "Can LLM Wallet Explainers Detect Lookalike Addresses? An Evaluation on Stablecoin Signature Requests"
+  authors:
+    - family-names: Kim
+      given-names: Jongkwang
+      affiliation: "Hanyang Cyber University"
+      orcid: "https://orcid.org/0009-0009-9690-0321"
+    - family-names: Min
+      given-names: Youn-A
+      affiliation: "Hanyang Cyber University"
+      orcid: "https://orcid.org/0000-0003-3259-5929"
+  year: 2026
+  notes: "Manuscript for the 9th International Conference on Blockchain Technology and Applications (ICBTA 2026)"
+  url: "https://github.com/jongkwang/llm-wallet-lookalike"
