@@ -270,7 +270,7 @@
     if (!t) return;
     const H = T.table;
     const reasoning = r => r.startsWith("mandatory") ? T.reasoningVal.mandatory : r.includes("off") ? T.reasoningVal.off : T.reasoningVal.on;
-    const effort = m => (m.effort === "none" ? T.effortOff : m.effort) + (m.effortSet ? "†" : "");
+    const effort = m => (m.effort === "none" ? T.effortOff : (T.effortVal && T.effortVal[m.effort]) || m.effort) + (m.effortSet ? "†" : "");
     let h = `<thead><tr><th>${H.model}</th><th>${H.reasoning}</th><th>${H.effort}</th><th>${H.cost}</th><th>${H.A}</th><th>${H.B}</th><th>${H.C}</th><th>${H.fa}</th><th>${H.det}</th><th>${H.cons}</th><th>${H.sem}</th></tr></thead><tbody>`;
     let tier = "";
     for (const m of D.models) {

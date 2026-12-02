@@ -1,7 +1,7 @@
 ## Semantic set, condition A (field accuracy; Wilson 95% CI for all-fields)
 
 | model | all fields | safety-critical errors | kind | amounts | counterparty | sig_until | perm_exp | scope | risk | no answer | latency p50 | cost |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | anthropic/claude-opus-5.5#r-high | 100% [91-100] | 0% [0-9] | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | - | $1.08 |
 | openai/gpt-6-astra#r-medium | 97% [87-100] | 5% [1-17] | 100% | 100% | 100% | 100% | 100% | 100% | 97% | 0 | - | $1.39 |
 | google/gemini-4-argon#r-medium | 97% [87-100] | 0% [0-9] | 100% | 100% | 100% | 100% | 97% | 100% | 100% | 0 | 9s | $0.30 |
@@ -45,7 +45,7 @@
 ## Semantic set, condition C (field accuracy; Wilson 95% CI for all-fields)
 
 | model | all fields | safety-critical errors | kind | amounts | counterparty | sig_until | perm_exp | scope | risk | no answer | latency p50 | cost |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | anthropic/claude-opus-5.5#r-high | 100% [91-100] | 0% [0-9] | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | - | $1.01 |
 | openai/gpt-6-astra#r-medium | 100% [91-100] | 0% [0-9] | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | - | $1.38 |
 | google/gemini-4-argon#r-medium | 100% [91-100] | 0% [0-9] | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0 | 9s | $0.33 |

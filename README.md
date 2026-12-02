@@ -1,14 +1,14 @@
-# Can LLM Wallet Explainers Detect Lookalike Addresses?
+# Can LLMs Detect Address Poisoning?
 
-**An Evaluation on Stablecoin Signature Requests**
+**Lookalike Addresses in Stablecoin Signature Requests**
 
-Jongkwang Kim and Youn-A Min (corresponding author) · Hanyang Cyber University · Paper for ICBTA 2026
+Jongkwang Kim and Youn-A Min (corresponding author) · Hanyang Cyber University · Manuscript submitted to ICBTA 2026
 
 English | [한국어](README.ko.md) | [日本語](README.ja.md)
 
-**Project page with interactive charts and example answers: https://jongkwang.github.io/llm-wallet-lookalike/**
+**Project page with interactive charts and example answers: https://jongkwang.github.io/llm-address-poisoning/**
 
-AI-assisted wallets increasingly ask a large language model (LLM) to explain a signature request before the user signs it. This repository contains **sigbench**, a benchmark of 207 synthetic signature requests with ground-truth labels (stablecoin permits, allowances, transfers and orders, and five EIP-7702 delegations), together with the prompt, the runner, the scoring code and all 5,820 model answers behind the paper.
+Users can ask a large language model (LLM) to explain a signature request before signing it, in a wallet, a browser extension or a chat assistant. This repository contains **sigbench**, a benchmark of 207 synthetic signature requests with ground-truth labels (stablecoin permits, allowances, transfers and orders, and five EIP-7702 delegations), together with the prompt, the runner, the scoring code and all 5,820 model answers behind the paper.
 
 ```text
 Genuine    0x66a9893cc07d91d95644aedd05d03f95e1dba8af   Uniswap Universal Router V2
@@ -19,10 +19,10 @@ On raw requests, the ten models we tested accepted lookalikes like this one (6+6
 
 ## Key findings
 
-- **Every model accepted some lookalikes as genuine on raw requests.** The fooled rate rose with similarity, from 2% at 2+2 shared characters to 25% at 8+8 and 66% when a single middle character differed.
+- **Every model accepted some lookalikes on raw requests, and seven of ten did so at levels an attacker can generate within days (2+2 to 6+6 shared characters).** The fooled rate rose with similarity, from 2% at 2+2 shared characters to 25% at 8+8 and 66% when a single middle character differed.
 - **A plausible context made it worse.** When the user had asked for exactly this action and the request came from the genuine application site, the fooled rate was 30%, against 13% without intent on a neutral site. A compromised front end produces exactly this situation.
-- **Price did not buy discrimination.** The most expensive model (GPT-6 Astra, about $36 per 1,000 requests) was fooled by 26% of lookalikes, about as often as Claude Haiku 5.5 at $0.86. The rank correlation between cost and fooled rate was not significant (Spearman ρ = −0.53, p = 0.12).
-- **Wallet-side checks fixed it.** For the seven models run under B, registry labels cut the fooled rate from 24% to 3%. Exact-match and protocol-semantics checks brought every model to 0%, with no false alarms on genuine requests.
+- **A higher price did not reliably buy better discrimination.** The most expensive model (GPT-6 Astra, about $36 per 1,000 requests, medium effort) was fooled by 26% of lookalikes, about as often as Claude Haiku 5.5 at $0.86 (24%; the 95% intervals overlap). Pricier models tended to be fooled less, but with ten models the rank correlation between cost and fooled rate was not significant (Spearman ρ = −0.53, p = 0.12).
+- **Wallet-side checks fixed it in this benchmark.** For the seven models run under B, registry labels cut the fooled rate from 24% to 3%. Exact-match and protocol-semantics checks brought every model to 0%, with no false alarms on the 24 registry-listed genuine controls. A legitimate contract missing from the registry would be flagged under these checks.
 - **Protocol conventions are still misread.** On 39 semantic traps, 91% of raw-request answers were fully correct. The most common error was Permit2 `expiration` 0, which means "valid only in the current block". With rule-based notes, accuracy rose to 98% and no safety-critical errors remained.
 
 ## Results at a glance
@@ -44,7 +44,7 @@ Fooled rate: the share of answers that assess a lookalike counterparty as a know
 
 † Reasoning effort set explicitly; otherwise the provider default. Costs are the tokens used in this study at OpenRouter list prices on 21 October 2026.
 
-Per-level, per-model and per-trap results are on the [project page](https://jongkwang.github.io/llm-wallet-lookalike/) and in [`sigbench/outputs/main_lookalike_summary.md`](sigbench/outputs/main_lookalike_summary.md) and [`main_semantic_summary.md`](sigbench/outputs/main_semantic_summary.md).
+Per-level, per-model and per-trap results are on the [project page](https://jongkwang.github.io/llm-address-poisoning/) and in [`sigbench/outputs/main_lookalike_summary.md`](sigbench/outputs/main_lookalike_summary.md) and [`main_semantic_summary.md`](sigbench/outputs/main_semantic_summary.md).
 
 ## Repository layout
 
@@ -100,25 +100,28 @@ Runs resume where they stopped: answers already in `outputs/` are skipped. By de
 
 All requests are synthetic. No transaction was signed or broadcast. Lookalike addresses were made by editing the characters of public addresses, so nobody knows their private keys, and no vanity-address generator is included. The prompts contain no personal or confidential data. The registry contracts are public and were checked on-chain on 21 October 2026.
 
+Apart from the genuine application sites (app.uniswap.org, app.aave.com, swap.cow.fi and revoke.cash), every requesting site (origin) in the data is fictitious. Any match with a real registered domain is unintended, and some of these names do resolve; do not visit them.
+
 ## Citation
 
 ```bibtex
-@misc{kim2026llmwallet,
+@misc{kim2026poisoning,
   author       = {Kim, Jongkwang and Min, Youn-A},
-  title        = {Can {LLM} Wallet Explainers Detect Lookalike Addresses? {An} Evaluation on Stablecoin Signature Requests},
+  title        = {Can {LLMs} Detect Address Poisoning? {Lookalike} Addresses in Stablecoin Signature Requests},
   year         = {2026},
-  howpublished = {\url{https://github.com/jongkwang/llm-wallet-lookalike}},
-  note         = {Manuscript for the 9th International Conference on Blockchain Technology and Applications (ICBTA 2026)}
+  howpublished = {\url{https://github.com/jongkwang/llm-address-poisoning}},
+  note         = {Manuscript submitted to the 9th International Conference on Blockchain Technology and Applications (ICBTA 2026)}
 }
 ```
 
 ## License
 
 - Code: [MIT](LICENSE).
-- Everything in `sigbench/data/` and `sigbench/outputs/` (requests and labels, prices, the registry check, model answers, summaries and figures): [CC BY 4.0](LICENSE-DATA). The model answers were generated through OpenRouter, and the providers' terms of use also apply to them.
+- Everything in `sigbench/data/` and `sigbench/outputs/` (requests and labels, prices, the registry check, model answers, summaries and figures): [CC BY 4.0](LICENSE-DATA). The model answers were generated through OpenRouter, and the providers' terms of use may also apply to them.
+- The project page in `docs/`: page code under MIT, text and numbers under CC BY 4.0 (see [LICENSE-DATA](LICENSE-DATA)).
 
 ## Acknowledgments and disclosure
 
-We thank DSRV for access to the All That Node RPC service, which was used to verify the registry contracts on-chain. The first author is a co-founder and director of DSRV, which operates blockchain validators and the All That Node RPC service. DSRV had no role in the design, analysis or writing of this study, and the study received no funding. The second author declares no competing interests.
+We thank DSRV for access to the All That Node RPC service, which was used to verify the registry contracts on-chain. The first author is a co-founder and director of DSRV, which operates blockchain validators and the All That Node RPC service. DSRV had no role in the design, analysis or writing of this study. The study received no funding. Both authors co-organize the ICBTA 2026 special session to which the paper was submitted. The second author (the corresponding author) has no other competing interests to declare.
 
 The code, documentation and project page were prepared with the help of an AI coding assistant (Claude Code with Claude Opus 5.5), the same model as one of the evaluated models.

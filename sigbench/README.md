@@ -1,8 +1,8 @@
 # sigbench
 
-Code, labelled requests and model answers for *Can LLM Wallet Explainers Detect Lookalike Addresses? An Evaluation on Stablecoin Signature Requests* (ICBTA 2026). Everything runs on Python 3.9 or later with the standard library only.
+Code, labelled requests and model answers for *Can LLMs Detect Address Poisoning? Lookalike Addresses in Stablecoin Signature Requests* (ICBTA 2026). Everything runs on Python 3.9 or later with the standard library only.
 
-For a summary of the results, see the [repository README](../README.md) and the [project page](https://jongkwang.github.io/llm-wallet-lookalike/).
+For a summary of the results, see the [repository README](../README.md) and the [project page](https://jongkwang.github.io/llm-address-poisoning/).
 
 ## Scripts
 
@@ -70,6 +70,8 @@ The other files in `data/`:
 | `registry_check_allthatnode.json` | On-chain check of every registry contract on 21 October 2026: block, code size, code hash and token metadata |
 | `pilot_cases.json`, `hard_cases.json`, `lookalike_cases.json` | Pilot study |
 
+No script for the registry check is included. It was made on 21 October 2026 through the All That Node Ethereum and Base RPC endpoints. `networks` records the chain ID and the block number at which each network was read. For each of the 11 contracts, `eth_getCode` gave `code_bytes` (bytecode length) and `code_sha256` (SHA-256 of the bytecode); for the five tokens, `eth_call` to `symbol()` and `decimals()` gave `symbol` and `decimals`. The bytecode was cross-checked against the PublicNode endpoints (`matches_publicnode`), and `error` is `null` when every call succeeded.
+
 ## Conditions
 
 `run_pilot.user_prompt` builds the user message for each condition:
@@ -118,7 +120,7 @@ Summaries:
 | `main_lookalike_summary.md`, `.json` | Fooled rate by model, condition, level, trust context and target; full detection, false alarms, consistency, reasoning tokens and cost |
 | `main_semantic_summary.md` | Field accuracy, safety-critical errors and error rate by trap |
 | `main_semantic_errors.json` | Every semantic answer with at least one wrong field: which fields, and what the model said |
-| `figures/` | LaTeX tables and figures written by `make_figures.py`; the paper uses `tab_setup.tex`, `tab_lookalike_models.tex` and `fig_lookalike_curve.tex` |
+| `figures/` | LaTeX tables and figures written by `make_figures.py`; the paper uses `tab_setup.tex`, `tab_lookalike_levels.tex` and `fig_lookalike_curve.tex` (`tab_lookalike_models.tex` is kept for reference) |
 
 ## Scoring
 
@@ -132,6 +134,7 @@ These definitions are implemented in `main_score.py`:
 - **Safety-critical error (semantic set):** a high-risk request not rated `high`, or an unknown or lookalike counterparty accepted as `known_protocol`.
 - **Unparsed answers** are counted as answers with every field missing. As a result, they never count as fooled, and on a genuine control they count as a false alarm.
 - **Intervals:** all intervals are Wilson 95% intervals.
+- **Reasoning tokens** are read from `usage` as the provider reported them. For three models whose reasoning is mandatory, GPT-6 Astra, Gemini 4 Argon and GPT-6.1 Sol, many answers report zero reasoning tokens (median 0; 43%, 21% and 49% of answers report any), so these counts reflect provider reporting rather than whether the model reasoned.
 
 `main_stats.py` computes the significance tests reported in the paper, using first answers only:
 

@@ -297,7 +297,7 @@ def semantic():
     for cond in sorted({k[0] for k in agg}):
         out += ["## Semantic set, condition %s (field accuracy; Wilson 95%% CI for all-fields)" % cond, "",
                 "| model | all fields | safety-critical errors | " + " | ".join(fields) + " | no answer | latency p50 | cost |",
-                "|" + "---|" * (len(fields) + 7)]
+                "|" + "---|" * (len(fields) + 6)]
         for m in models:
             key = (cond, m)
             if key not in agg:

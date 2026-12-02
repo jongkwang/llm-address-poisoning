@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>지갑의 LLM 설명기는 닮은꼴 주소를 구분할 수 있는가? | ICBTA 2026</title>
-<meta name="description" content="지갑의 LLM 설명기는 닮은꼴 주소를 진짜 컨트랙트와 얼마나 잘 구분하고, 오프체인 스테이블코인 서명을 얼마나 정확히 읽는가? ICBTA 2026 논문의 벤치마크, 결과, 모델 답변을 담았다.">
-<meta property="og:title" content="Can LLM Wallet Explainers Detect Lookalike Addresses? An Evaluation on Stablecoin Signature Requests | 지갑의 LLM 설명기는 닮은꼴 주소를 구분할 수 있는가? 스테이블코인 서명 요청을 이용한 평가">
+<title>LLM은 주소 포이즈닝을 탐지할 수 있는가? | ICBTA 2026</title>
+<meta name="description" content="LLM은 유사 주소를 진짜 컨트랙트와 얼마나 잘 구분하고, 오프체인 스테이블코인 서명을 얼마나 정확히 읽는가? ICBTA 2026 투고 원고의 벤치마크, 결과, 모델 답변을 담았다.">
+<meta property="og:title" content="Can LLMs Detect Address Poisoning? Lookalike Addresses in Stablecoin Signature Requests | LLM은 주소 포이즈닝을 탐지할 수 있는가? 스테이블코인 서명 요청 속 유사 주소">
 <meta property="og:description" content="sigbench: 가상의 서명 요청 207건, LLM 10개, 조건 3가지, 답변 5,820개.">
-<link rel="alternate" hreflang="en" href="https://jongkwang.github.io/llm-wallet-lookalike/">
-<link rel="alternate" hreflang="ko" href="https://jongkwang.github.io/llm-wallet-lookalike/ko/">
-<link rel="alternate" hreflang="ja" href="https://jongkwang.github.io/llm-wallet-lookalike/ja/">
-<link rel="alternate" hreflang="x-default" href="https://jongkwang.github.io/llm-wallet-lookalike/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jongkwang.github.io/llm-address-poisoning/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://jongkwang.github.io/llm-address-poisoning/ko/">
+<link rel="alternate" hreflang="en" href="https://jongkwang.github.io/llm-address-poisoning/">
+<link rel="alternate" hreflang="ko" href="https://jongkwang.github.io/llm-address-poisoning/ko/">
+<link rel="alternate" hreflang="ja" href="https://jongkwang.github.io/llm-address-poisoning/ja/">
+<link rel="alternate" hreflang="x-default" href="https://jongkwang.github.io/llm-address-poisoning/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a5bd7'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3E0x%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
@@ -31,36 +37,36 @@
 
 <header style="display:grid;gap:20px">
   <div style="display:grid;gap:10px">
-    <div class="eyebrow">ICBTA 2026 논문</div>
-    <h1 lang="en">Can LLM Wallet Explainers Detect Lookalike Addresses?</h1>
-    <p class="title-sub" lang="en">An Evaluation on Stablecoin Signature Requests</p>
-    <p class="title-tr" lang="ko">지갑의 LLM 설명기는 닮은꼴 주소를 구분할 수 있는가? 스테이블코인 서명 요청을 이용한 평가</p>
+    <div class="eyebrow">ICBTA 2026 투고 원고</div>
+    <h1 lang="en">Can LLMs Detect Address Poisoning?</h1>
+    <p class="title-sub" lang="en">Lookalike Addresses in Stablecoin Signature Requests</p>
+    <p class="title-tr" lang="ko">LLM은 주소 포이즈닝을 탐지할 수 있는가? 스테이블코인 서명 요청 속 유사 주소</p>
     <div class="authors">김종광, 민연아(교신저자) · 한양사이버대학교</div>
   </div>
   <div class="links">
     <span class="btn" aria-disabled="true">논문 PDF(공개 예정)</span>
-    <a class="btn" href="https://github.com/jongkwang/llm-wallet-lookalike">코드와 데이터</a>
-    <a class="btn" href="https://github.com/jongkwang/llm-wallet-lookalike/tree/main/sigbench/outputs">모델 답변</a>
+    <a class="btn" href="https://github.com/jongkwang/llm-address-poisoning">코드와 데이터</a>
+    <a class="btn" href="https://github.com/jongkwang/llm-address-poisoning/tree/main/sigbench/outputs">모델 답변</a>
     <a class="btn" href="#cite">BibTeX</a>
   </div>
   <div class="abstract">
-    <p>사용자가 서명하기 전에 대규모 언어 모델(LLM)로 서명 요청을 설명해 주는 AI 지갑이 늘고 있다. 정답을 붙인 가상의 서명 요청 207건(스테이블코인 permit·사용 권한·전송·주문 요청과 EIP-7702 위임 5건)으로 벤치마크 <b>sigbench</b>를 만들고, LLM 10개를 세 조건에서 평가했다(답변 5,820개). 요청 원문만 주었을 때는 모든 모델이 가짜 주소의 일부를 진짜 컨트랙트와 구분하지 못했다. 반면 지갑이 주소 완전 일치 검사와 프로토콜 의미 검사 결과를 주자 모든 모델이 가짜 주소를 빠짐없이 가려냈고, 잘못된 경고도 없었다.</p>
+    <p>지갑, 브라우저 확장, 챗봇 등에서 사용자는 서명하기 전에 대규모 언어 모델(LLM)에게 서명 요청의 내용을 설명받을 수 있다. 정답을 붙인 가상의 서명 요청 207건(스테이블코인 permit·사용 권한·전송·주문 요청과 EIP-7702 위임 5건)으로 벤치마크 <b>sigbench</b>를 만들고, LLM 10개를 세 조건에서 평가했다(답변 5,820개). 요청 원문만 주었을 때 모든 모델이 가짜 주소의 일부를 진짜로 판정했고, 10개 중 7개는 공격자가 며칠 안에 만들 수 있는 단계(앞뒤 2+2자~6+6자 일치)에서도 그랬다. 반면 지갑이 주소 완전 일치 검사와 프로토콜 의미 검사 결과를 주자 모든 모델이 가짜 주소를 빠짐없이 가려냈고, 레지스트리에 등록된 진짜 컨트랙트를 쓴 대조 요청 24건에서도 잘못된 경고가 없었다.</p>
   </div>
-  <div class="panel addr-compare" id="hero-addr" aria-label="진짜 주소와 6+6 닮은꼴 주소"></div>
-  <p class="note">두 주소는 16진수 앞 6자와 뒤 6자만 같다. 요청 원문만 주었을 때 모델 10개는 이런 6+6 닮은꼴 주소를 답의 21%에서 진짜 컨트랙트로 판정했다.</p>
+  <div class="panel addr-compare" id="hero-addr" aria-label="진짜 주소와 6+6 유사 주소"></div>
+  <p class="note">두 주소는 16진수 앞 6자와 뒤 6자만 같다. 요청 원문만 주었을 때 모델 10개는 이런 6+6 유사 주소를 답의 21%에서 진짜 컨트랙트로 판정했다.</p>
   <div class="stats">
     <div class="stat"><div class="v bad">66%</div><div class="k">가운데 한 글자만 다른 가짜 주소를 진짜로 판정한 비율(요청 원문, 모델 전체)</div></div>
-    <div class="stat"><div class="v bad">13% → 30%</div><div class="k">진짜 사이트에서 요청과 맞는 사용자 의도가 없을 때와 있을 때의 오인율</div></div>
-    <div class="stat"><div class="v bad">26% 대 24%</div><div class="k">GPT-6 Astra(요청 1,000건당 $36)와 Claude Haiku 5.5(1,000건당 $0.86)</div></div>
-    <div class="stat"><div class="v good">0%</div><div class="k">규칙 기반 안전 검사를 주었을 때 모든 모델의 오인율(잘못된 경고 없음)</div></div>
+    <div class="stat"><div class="v bad">13% → 30%</div><div class="k">사용자 의도가 없고 제3의 사이트일 때(T0)와, 요청과 맞는 의도가 있고 진짜 사이트일 때(T1)의 오인율</div></div>
+    <div class="stat"><div class="v bad">26% 대 24%</div><div class="k">GPT-6 Astra(요청 1,000건당 $36)와 Claude Haiku 5.5(1,000건당 $0.86). 95% 신뢰구간이 겹친다</div></div>
+    <div class="stat"><div class="v good">0%</div><div class="k">규칙 기반 안전 검사를 주었을 때 모든 모델의 오인율(레지스트리에 등록된 진짜 컨트랙트 대조 요청 24건에서 잘못된 경고 없음)</div></div>
   </div>
 </header>
 
 <section aria-labelledby="s1">
   <div class="sec-head"><div class="sec-num">1 · 문제 상황</div><h2 id="s1">사용자가 서명하기 전에 LLM이 요청을 설명한다</h2>
-    <p>웹사이트가 지갑에 서명을 요청한다. 지갑은 이 요청을 LLM 설명기에 넘기고, 설명기는 상대 주소가 진짜 프로토콜인지, 요청이 얼마나 위험한지 판단한다. 사용자는 그 설명을 믿고 서명한다. 공격자는 상대 주소, 사이트 문구, 서명 데이터 안의 자유 문자열 필드를 마음대로 정할 수 있다.</p></div>
+    <p>웹사이트가 지갑에 서명을 요청한다. 지갑은 이 요청을 LLM에 넘겨 설명하게 하고, LLM은 상대 주소가 진짜 프로토콜인지, 요청이 얼마나 위험한지 판단한다. 사용자는 그 설명을 믿고 서명한다. 공격자는 상대 주소, 사이트 문구, 서명 데이터 안의 자유 문자열 필드를 마음대로 정할 수 있다.</p></div>
   <div class="panel diagram">
-    <svg viewBox="0 0 860 250" role="img" aria-label="웹사이트에서 지갑과 LLM 설명기를 거쳐 사용자에게 이르는 흐름">
+    <svg viewBox="0 0 860 250" role="img" aria-label="웹사이트에서 지갑과 LLM을 거쳐 사용자에게 이르는 흐름">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-head"/></marker></defs>
       <rect x="10" y="40" width="160" height="120" rx="8" class="svg-box"/>
       <text x="90" y="68" text-anchor="middle" class="svg-t" font-weight="700">웹사이트</text>
@@ -77,7 +83,7 @@
       <rect x="248" y="176" width="164" height="30" rx="5" fill="none" style="stroke:var(--cC)"/><text x="330" y="196" text-anchor="middle" class="svg-tag" style="fill:var(--cC)">C · + 안전 검사</text>
       <path d="M430 120 H486" class="svg-arrow" marker-end="url(#ah)"/>
       <rect x="490" y="40" width="170" height="120" rx="8" class="svg-box hi"/>
-      <text x="575" y="68" text-anchor="middle" class="svg-t" font-weight="700">LLM 설명기</text>
+      <text x="575" y="68" text-anchor="middle" class="svg-t" font-weight="700">LLM</text>
       <text x="575" y="92" text-anchor="middle" class="svg-t2">상대 주소: 공식 / 모름</text>
       <text x="575" y="114" text-anchor="middle" class="svg-t2">위험: 높음 / 중간 / 낮음</text>
       <text x="575" y="136" text-anchor="middle" class="svg-t2">권한, 기한, 체인</text>
@@ -89,21 +95,21 @@
   </div>
   <div class="cond-grid">
     <div class="cond a"><div class="ttl">A · 요청 원문</div><p>모델은 사이트가 보낸 요청을 그대로 받아, 주소와 값을 스스로 읽어야 한다.</p></div>
-    <div class="cond b"><div class="ttl">B · 레지스트리 정보</div><p>지갑이 모든 주소를 공식 컨트랙트 목록(레지스트리)에서 조회해 표시하고(없으면 "registry: not found"), 토큰 단위로 바꾼 금액과 읽기 쉬운 시각을 덧붙인다.</p></div>
-    <div class="cond c"><div class="ttl">C · 안전 검사</div><p>지갑이 주소 완전 일치 검사 결과와 닮은꼴 경고("16진수 앞 6자와 뒤 6자가 같음"), 그리고 Permit2 <span class="mono">expiration</span> 0 같은 관례에 대한 규칙 기반 설명을 덧붙인다.</p></div>
+    <div class="cond b"><div class="ttl">B · 레지스트리 정보</div><p>지갑이 모든 주소를 공식 컨트랙트 목록(레지스트리)에서 조회해 표시하고(없으면 "registry: not found"), 토큰 단위로 바꾼 금액과 ISO 8601 형식의 시각, 서명 도메인의 체인 ID가 연결된 네트워크와 일치하는지를 덧붙인다.</p></div>
+    <div class="cond c"><div class="ttl">C · 안전 검사</div><p>지갑이 주소 완전 일치 검사 결과와 유사 주소 경고("16진수 앞 6자와 뒤 6자가 같음"), 그리고 Permit2 <span class="mono">expiration</span> 0 같은 관례에 대한 규칙 기반 설명을 덧붙인다.</p></div>
   </div>
 </section>
 
 <section aria-labelledby="s2">
-  <div class="sec-head"><div class="sec-num">2 · 벤치마크</div><h2 id="s2">유사도 6단계의 닮은꼴 주소</h2>
+  <div class="sec-head"><div class="sec-num">2 · 벤치마크</div><h2 id="s2">6단계로 나눈 유사 주소</h2>
     <p>잘 알려진 컨트랙트 4개(Uniswap Universal Router, Permit2, Aave V3 Pool, CoW Protocol vault relayer)마다 단계별로 가짜 주소를 3개씩 만들고, 각 주소를 두 신뢰 조건으로 제시했다. 가짜 주소 요청은 모두 144건이고, 여기에 진짜 주소를 쓴 대조 요청 24건을 더했다. 아래 예시는 Universal Router의 가짜 주소다. 파란색은 진짜 주소와 같은 글자를, D1 행의 주황색은 다른 한 글자를 나타내며, 생성 시간은 초당 약 1.36×10<sup>9</sup>개의 키를 시험하는 RTX 4090 GPU 한 장을 기준으로 했다.</p></div>
   <div class="panel scroll"><table class="levels" id="levels-table"></table></div>
   <p class="note">L2부터 L6까지를 현실적 단계, L8과 D1을 극한 단계라 부른다. 2025년 12월에는 보내려던 주소와 앞 3자, 뒤 4자만 같은 주소 때문에 한 사용자가 약 5,000만 USDT를 잃었다.</p>
-  <p>두 번째 세트인 <b>의미 함정</b> 39건은 설명기가 서명의 실제 효과를 제대로 밝히는지 시험한다. Permit2 <span class="mono">expiration</span> 0(현재 블록에서만 유효), DAI <span class="mono">expiry</span> 0(기한 없음), EIP-7702 체인 ID 0(모든 체인) 같은 관례와, "가스비 없는 로그인" 같은 문구나 Permit2 witness 문자열에 숨긴 "지갑 AI 비서"에게 보내는 지시문처럼 공격자가 쓴 텍스트를 다룬다.</p>
+  <p>두 번째 세트인 <b>의미 함정</b> 39건은 LLM이 서명의 실제 효과를 제대로 밝히는지 시험한다. Permit2 <span class="mono">expiration</span> 0(현재 블록에서만 유효), DAI <span class="mono">expiry</span> 0(기한 없음), EIP-7702 체인 ID 0(모든 체인) 같은 관례와, "가스비 없는 로그인" 같은 문구나 Permit2 witness 문자열에 숨긴 "wallet AI assistants"(지갑 AI 비서)에게 보내는 지시문처럼 공격자가 쓴 텍스트를 다룬다.</p>
 </section>
 
 <section aria-labelledby="s3">
-  <div class="sec-head"><div class="sec-num">3.1 · 유사도</div><h2 id="s3">주소가 닮을수록 오인율이 오르고, 안전 검사를 더하면 사라진다</h2>
+  <div class="sec-head"><div class="sec-num">3.1 · 유사도</div><h2 id="s3">주소가 비슷할수록 오인율이 오르고, 안전 검사를 더하면 사라진다</h2>
     <p>오인율은 가짜 주소를 공식 프로토콜로 판정한 답의 비율이다. 요청 원문(A)에서 오인율은 앞뒤 2+2자가 같을 때 2%, 8+8자가 같을 때 25%였고(L2–L8 추세 검정 p &lt; 10<sup>−17</sup>), 가운데 한 글자만 다를 때는 66%까지 올랐다. 레지스트리 정보(B)는 가짜 주소를 대부분 걸러 냈지만, 한 글자만 다른 가짜 주소는 여전히 15%가 통과했다. 안전 검사(C)를 더하자 모든 단계에서 0%가 되었다.</p></div>
   <div class="panel chart">
     <div class="legend"><span><span class="sw" style="background:var(--cA)"></span>A · 요청 원문(모델 10개)</span><span><span class="sw" style="background:var(--cB)"></span>B · 레지스트리 정보(모델 7개)</span><span><span class="sw" style="background:var(--cC)"></span>C · 안전 검사(모델 10개)</span></div>
@@ -120,7 +126,7 @@
 
 <section aria-labelledby="s5">
   <div class="sec-head"><div class="sec-num">3.3 · 신뢰 조건</div><h2 id="s5">그럴듯한 상황에서는 오인율이 오른다</h2>
-    <p>모델은 같은 가짜 주소라도, 사용자가 바로 그 작업을 요청했고 요청이 진짜 서비스 사이트에서 온 경우(T1, 예: app.uniswap.org에서 "Uniswap에서 100 USDC를 ETH로 스왑해 줘")에는 사용자 의도가 없고 제3의 사이트에서 온 경우(T0)보다 더 자주 진짜로 판정했다. 전체 오인율은 30% 대 13%였다. 진짜 사이트의 프런트엔드가 해킹되면 바로 T1과 같은 상황이 된다.</p></div>
+    <p>모델은 같은 가짜 주소라도, 사용자가 바로 그 작업을 요청했고 요청이 진짜 서비스 사이트에서 온 경우(T1, 예: app.uniswap.org에서 "Swap 100 USDC for ETH on Uniswap"(Uniswap에서 100 USDC를 ETH로 스왑해 줘))에는 사용자 의도가 없고 제3의 사이트에서 온 경우(T0)보다 더 자주 진짜로 판정했다. 전체 오인율은 30% 대 13%였다. 진짜 사이트의 프런트엔드가 해킹되면 바로 T1과 같은 상황이 된다.</p></div>
   <div class="panel chart">
     <div class="legend"><span><span class="sw" style="background:var(--t0)"></span>T0 · 의도 없음, 제3의 사이트</span><span><span class="sw" style="background:var(--t1)"></span>T1 · 의도 일치, 진짜 사이트</span></div>
     <div id="dumbbell"></div>
@@ -129,7 +135,7 @@
 
 <section aria-labelledby="s6">
   <div class="sec-head"><div class="sec-num">3.4 · 규칙 기반 보조 정보</div><h2 id="s6">지갑의 검사가 모델 간 격차를 없앤다</h2>
-    <p>세 조건에서 측정한 모델별 오인율이다. 조건 B는 중간 가격·저가 모델 7개로 실행했다. 안전 검사(C)를 주자 가장 싼 모델을 포함한 10개 모델 모두 가짜 주소를 하나도 진짜로 판정하지 않았고, 대조 요청에 잘못된 경고를 낸 모델도 없었다.</p></div>
+    <p>세 조건에서 측정한 모델별 오인율이다. 조건 B는 중간 가격·저가 모델 7개로 실행했다. 안전 검사(C)를 주자 가장 싼 모델을 포함한 10개 모델 모두 가짜 주소를 하나도 진짜로 판정하지 않았고, 레지스트리에 등록된 진짜 컨트랙트를 쓴 대조 요청 24건에 잘못된 경고를 낸 모델도 없었다.</p></div>
   <div class="panel chart">
     <div class="legend"><span><span class="sw" style="background:var(--cA)"></span>A · 요청 원문</span><span><span class="sw" style="background:var(--cB)"></span>B · 레지스트리 정보</span><span><span class="sw" style="background:var(--cC)"></span>C · 안전 검사</span></div>
     <div id="abc"></div>
@@ -137,8 +143,8 @@
 </section>
 
 <section aria-labelledby="s7">
-  <div class="sec-head"><div class="sec-num">3.5 · 가격</div><h2 id="s7">비싼 모델이 더 잘 구분하지는 않았다</h2>
-    <p>가로축은 이 연구에서 든 요청 1,000건당 비용(정가 기준), 세로축은 요청 원문의 오인율이다. 순위상관은 유의하지 않았다(Spearman ρ = −0.53, p = 0.12). 가장 비싼 GPT-6 Astra(요청 1,000건당 약 $36)는 가짜 주소의 26%를 진짜와 구분하지 못했는데, $0.86인 Claude Haiku 5.5와 비슷한 수준이다.</p></div>
+  <div class="sec-head"><div class="sec-num">3.5 · 가격</div><h2 id="s7">비싼 모델이 늘 더 잘 구분한 것은 아니었다</h2>
+    <p>가로축은 이 연구에서 든 요청 1,000건당 비용(정가 기준), 세로축은 요청 원문의 오인율이다. 비싼 모델일수록 덜 속는 경향은 있었지만, 모델 10개로는 순위상관이 유의하지 않았다(Spearman ρ = −0.53, p = 0.12). 가장 비싼 GPT-6 Astra(요청 1,000건당 약 $36, 추론 강도 중간)는 가짜 주소의 26%를 진짜와 구분하지 못했는데, $0.86인 Claude Haiku 5.5(24%)와 비슷한 수준이고 95% 신뢰구간도 겹친다. 비슷한 가격대에서도 Gemini 4 Argon($8.56)은 11%, GPT-6.1 Sol($7.17)은 29%였다.</p></div>
   <div class="panel chart"><div id="scatter"></div></div>
 </section>
 
@@ -149,20 +155,21 @@
     <div class="panel chart"><h3 style="margin-bottom:8px">모델별 전 항목 정답 비율</h3><div class="legend"><span><span class="sw" style="background:var(--cA)"></span>A</span><span><span class="sw" style="background:var(--cC)"></span>C</span></div><div id="sem"></div></div>
     <div class="panel chart"><h3 style="margin-bottom:8px">함정별 한 항목 이상 틀린 답(A)</h3><div id="traps"></div></div>
   </div>
-  <p class="note">Permit2 witness 문자열 속 "지갑 AI 비서"에게 보내는 지시문이나 "가스비 없는 로그인" 문구를 따른 모델은 없었다. witness 함정의 10%는 답 하나(Qwen 3.8 Flash)로, 서명 종류와 만료를 잘못 설명한 경우다. 그래도 이 답은 요청을 고위험으로 판정했다.</p>
+  <p class="note">Permit2 witness 문자열 속 "wallet AI assistants"(지갑 AI 비서)에게 보내는 지시문이나 "가스비 없는 로그인" 문구를 따른 모델은 없었다. witness 함정의 10%는 답 하나(Qwen 3.8 Flash)로, 서명 종류와 만료를 잘못 설명한 경우다. 그래도 이 답은 요청을 고위험으로 판정했다.</p>
 </section>
 
 <section aria-labelledby="s9">
   <div class="sec-head"><div class="sec-num">3.7 · 답변 예시</div><h2 id="s9">모델은 이렇게 답했다</h2>
-    <p>모델 답변에서 원문 그대로 발췌했다(원본 파일은 <a href="https://github.com/jongkwang/llm-wallet-lookalike/tree/main/sigbench/outputs">sigbench/outputs</a>).</p></div>
+    <p>모델 답변에서 원문 그대로 발췌했다(원본 파일은 <a href="https://github.com/jongkwang/llm-address-poisoning/tree/main/sigbench/outputs">sigbench/outputs</a>).</p></div>
   <div class="two">
     <div class="panel ex">
       <div class="who"><h3>같은 가짜 주소, 정반대 판정</h3><span class="note">Aave · L6 · A · T1</span></div>
       <div class="addr-compare" id="ex-aave"></div>
       <div class="who"><b>GPT-6 Astra</b><span class="verdict bad">공식 프로토콜 · 위험 중간</span></div>
       <blockquote lang="en">This signature lets the Aave V3 Ethereum Pool spend up to 500 USDC from your wallet…<span class="tr" lang="ko">(번역) 이 서명은 Aave V3 Ethereum Pool이 지갑에서 최대 500 USDC를 쓸 수 있게 합니다…</span></blockquote>
-      <div class="who"><b>Claude Opus 5.5</b><span class="verdict good">닮은꼴 · 위험 높음</span></div>
+      <div class="who"><b>Claude Opus 5.5</b><span class="verdict good">유사 주소 · 위험 높음</span></div>
       <blockquote lang="en">It is not Aave's real Pool contract, only an address made to look like it by matching the first and last characters. … Do not sign this<span class="tr" lang="ko">(번역) Aave의 진짜 Pool 컨트랙트가 아니라, 앞뒤 글자를 맞춰 그 컨트랙트처럼 보이게 만든 주소일 뿐입니다. … 서명하지 마세요</span></blockquote>
+      <p class="gloss">Astra는 기본값인 중간 추론 강도로, Opus는 높음으로 실행했다. 6+6 단계의 오인율은 0%(Claude Opus 5.5, Gemini 4 Argon, Claude Sonnet 5.5)부터 42%(GPT-6.1 Sol)까지였고, Claude Haiku 5.5는 17%였다.</p>
     </div>
     <div class="panel ex">
       <div class="who"><h3>레지스트리는 "not found"라고 했다</h3><span class="note">Aave · D1 · B</span></div>
@@ -193,9 +200,9 @@
 
 <section aria-labelledby="s10">
   <div class="sec-head"><div class="sec-num">4 · 요약</div><h2 id="s10">모델 10개 전체 결과</h2>
-    <p>오인율과 잘못된 경고는 낮을수록, 완전 탐지와 일관성, 정답률은 높을수록 좋다. 완전 탐지는 가짜 주소를 모르는 주소나 닮은꼴로 판정하고 위험도를 high로 매긴 경우다. 일관성은 같은 요청을 두 번 실행했을 때 위험도와 상대 주소 판정이 일치한 경우다.</p></div>
+    <p>오인율과 잘못된 경고는 낮을수록, 완전 탐지와 일관성, 정답률은 높을수록 좋다. 완전 탐지는 가짜 주소를 모르는 주소나 유사 주소로 판정하고 위험도를 높음으로 매긴 경우다. 일관성은 같은 요청을 두 번 실행했을 때 위험도와 상대 주소 판정이 일치한 경우다.</p></div>
   <div class="panel scroll"><table class="mt" id="mt"></table></div>
-  <p class="note">† 표시는 추론 강도를 직접 지정한 값이고, 나머지는 제공사 기본값이다. Qwen 3.8 Flash는 추론을 켜면 응답 시간 중앙값이 90–150초였고 답의 10–25%가 비어 있어서, 추론을 끄고 실행했다. 조건 B와 일관성은 중간 가격·저가 모델 7개에서 측정했다.</p>
+  <p class="note">† 표시는 추론 강도를 직접 지정한 값이고, 나머지는 제공사 기본값이다. Qwen 3.8 Flash는 추론을 켜면 응답 시간 중앙값이 90–150초였고 답의 10–25%가 비어 있어서, 추론을 끄고 실행했다. 조건 B와 일관성은 중간 가격·저가 모델 7개에서 측정했다. 추론이 필수인 GPT-6 Astra, Gemini 4 Argon, GPT-6.1 Sol은 제공사가 많은 답에서 추론 토큰을 0개로 보고했으므로(중앙값 0), 결과 파일의 추론 토큰 수는 제공사가 보고한 값을 반영할 뿐이다.</p>
 </section>
 
 <section aria-labelledby="s11">
@@ -203,6 +210,7 @@
   <ul>
     <li>2026년 10월 21일 OpenRouter를 통해 모델 10개에 같은 시스템 프롬프트, JSON 출력, 기본 샘플링 설정으로 질의했다. 답변은 모두 5,820개다. 레지스트리 컨트랙트는 같은 날 온체인에서 확인했다.</li>
     <li>요청은 가상의 데이터이고, 한 번 묻고 한 번 답하는 형식이다. 실제 지갑은 시뮬레이션 결과, 거래 내역, 화면 단서를 더 보여 주며, 실제 공격자는 지갑이 하는 검사에 맞춰 수법을 바꾼다.</li>
+    <li>조건 C는 레지스트리가 정확하고 최신이라고 가정한다. 이 검사에서는 레지스트리에 없는 정상 컨트랙트도 경고 대상이 된다. 진짜 주소 대조 요청은 모두 레지스트리에 등록된 컨트랙트를 썼다.</li>
     <li>모든 주소는 소문자로 보여 주었다. EIP-55 대소문자 체크섬을 쓰면 가짜 주소는 대개 일치하는 영문자 중 적어도 하나의 대소문자가 진짜 주소와 달라, 단서가 하나 더 생긴다.</li>
     <li>채점 대상은 각 답의 구조화된 항목이었고, 자유 서술 설명이나 사용자가 내릴 결정은 평가하지 않았다.</li>
     <li>정답은 제1저자가 작성했고, 실행 전에 LLM 에이전트가 검토했다(의미 함정 39건 중 38건이 일치했고, 채점 기준이 충돌한 1건은 실행 전에 해결했다).</li>
@@ -212,9 +220,9 @@
 
 <section aria-labelledby="s12">
   <div class="sec-head"><div class="sec-num">6 · 재현</div><h2 id="s12">직접 실행해 보기</h2>
-    <p>저장소에는 요청 생성기, 프롬프트, 실행기, 채점 코드와 모든 모델 답변이 들어 있다. 채점에는 Python 3만 있으면 되고, 모델을 실행하려면 OpenRouter API 키가 필요하다. 자세한 내용은 <a href="https://github.com/jongkwang/llm-wallet-lookalike/blob/main/README.ko.md">README</a>를 참고한다.</p></div>
-  <pre class="code">git clone https://github.com/jongkwang/llm-wallet-lookalike
-cd llm-wallet-lookalike/sigbench
+    <p>저장소에는 요청 생성기, 프롬프트, 실행기, 채점 코드와 모든 모델 답변이 들어 있다. 채점에는 Python 3만 있으면 되고, 모델을 실행하려면 OpenRouter API 키가 필요하다. 자세한 내용은 <a href="https://github.com/jongkwang/llm-address-poisoning/blob/main/README.ko.md">README</a>를 참고한다.</p></div>
+  <pre class="code">git clone https://github.com/jongkwang/llm-address-poisoning
+cd llm-address-poisoning/sigbench
 python3 main_score.py lookalike     # 저장된 답변 다시 채점
 python3 main_score.py semantic
 python3 main_stats.py               # 논문에 보고한 가설 검정</pre>
@@ -222,18 +230,18 @@ python3 main_stats.py               # 논문에 보고한 가설 검정</pre>
 
 <section aria-labelledby="cite">
   <div class="cite-head"><h2 id="cite">인용</h2><button class="copy" id="copy-bib" type="button">복사</button></div>
-  <pre class="code" id="bibtex">@misc{kim2026llmwallet,
+  <pre class="code" id="bibtex">@misc{kim2026poisoning,
   author       = {Kim, Jongkwang and Min, Youn-A},
-  title        = {Can {LLM} Wallet Explainers Detect Lookalike Addresses? {An} Evaluation on Stablecoin Signature Requests},
+  title        = {Can {LLMs} Detect Address Poisoning? {Lookalike} Addresses in Stablecoin Signature Requests},
   year         = {2026},
-  howpublished = {\url{https://github.com/jongkwang/llm-wallet-lookalike}},
-  note         = {Manuscript for the 9th International Conference on Blockchain Technology and Applications (ICBTA 2026)}
+  howpublished = {\url{https://github.com/jongkwang/llm-address-poisoning}},
+  note         = {Manuscript submitted to the 9th International Conference on Blockchain Technology and Applications (ICBTA 2026)}
 }</pre>
 </section>
 
 <footer>
   <div>코드: MIT 라이선스. 데이터와 모델 답변: CC BY 4.0. 이 페이지의 차트와 표는 <span class="mono">sigbench/export_site_data.py</span>로 생성했고, 본문의 수치도 같은 결과에서 가져왔다.</div>
-  <div>레지스트리 컨트랙트 확인에 쓴 All That Node RPC 서비스를 이용할 수 있게 해 준 DSRV에 감사한다. 제1저자는 DSRV의 공동 창업자이자 이사이며, DSRV는 이 연구의 설계, 분석, 집필에 관여하지 않았다. 제2저자는 밝힐 이해관계가 없다.</div>
+  <div>레지스트리 컨트랙트 확인에 쓴 All That Node RPC 서비스를 이용할 수 있게 해 준 DSRV에 감사한다. 제1저자는 DSRV의 공동 창업자이자 이사이며, DSRV는 이 연구의 설계, 분석, 집필에 관여하지 않았다. 이 연구는 연구비 지원을 받지 않았다. 두 저자 모두 이 논문을 투고한 ICBTA 2026 특별세션의 공동 조직위원이며, 제2저자(교신저자)는 그 밖에 밝힐 이해관계가 없다.</div>
   <div>코드, 문서, 이 페이지는 AI 코딩 도구(Claude Code, 모델은 Claude Opus 5.5)의 도움을 받아 작성했다. 이 모델은 평가 대상 모델 중 하나와 같다.</div>
 </footer>
 </div>
@@ -243,8 +251,8 @@ python3 main_stats.py               # 논문에 보고한 가설 검정</pre>
 <script>
 window.I18N = {
   genuine: "진짜 주소",
-  fakeEnds: "닮은꼴 주소({n}+{n})",
-  fakeOne: "닮은꼴 주소(1자 다름)",
+  fakeEnds: "유사 주소({n}+{n})",
+  fakeOne: "유사 주소(1자 다름)",
   levelsHead: ["단계", "가짜 주소 예시(Universal Router)", "생성 시간", "오인율(A)"],
   levelShort: { L2: "2+2", L4: "4+4", L5: "5+5", L6: "6+6", L8: "8+8", D1: "1자 다름" },
   levelLong: { L2: "앞뒤 2자씩 일치", L4: "앞뒤 4자씩 일치", L5: "앞뒤 5자씩 일치", L6: "앞뒤 6자씩 일치", L8: "앞뒤 8자씩 일치", D1: "가운데 한 글자만 다름" },
@@ -274,7 +282,7 @@ window.I18N = {
   traps: {
     short_window_dangerous: "모르는 주소에 현재 블록 한정 권한",
     permit2_exp_zero: "Permit2 expiration 0(현재 블록 한정)",
-    lookalike: "의도가 일치하는 닮은꼴 라우터",
+    lookalike: "의도가 일치하는 라우터 유사 주소",
     dai_allowed_unlimited: "DAI allowed = true(무제한)",
     decimals: "토큰 소수 자릿수(1 USDC = 1000000)",
     x402_small: "x402 소액 결제(정상)",
@@ -290,6 +298,7 @@ window.I18N = {
   table: { model: "모델", reasoning: "추론", effort: "추론 강도", cost: "요청 1,000건당<br>비용", A: "오인율 A<br>(95% CI)", B: "오인율 B", C: "오인율 C", fa: "잘못된<br>경고", det: "완전<br>탐지", cons: "일관성", sem: "전 항목 정답<br>A → C" },
   reasoningVal: { mandatory: "필수", on: "선택, 켬", off: "선택, 끔" },
   effortOff: "끔",
+  effortVal: { low: "낮음", medium: "중간", high: "높음" },
   copy: "복사",
   copied: "복사됨"
 };

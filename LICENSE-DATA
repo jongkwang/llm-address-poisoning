@@ -8,9 +8,9 @@ are licensed under the Creative Commons Attribution 4.0 International License
   Summary:    https://creativecommons.org/licenses/by/4.0/
   Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Attribution: Jongkwang Kim and Youn-A Min, "Can LLM Wallet Explainers Detect
-Lookalike Addresses? An Evaluation on Stablecoin Signature Requests",
-https://github.com/jongkwang/llm-wallet-lookalike
+Attribution: Jongkwang Kim and Youn-A Min, "Can LLMs Detect Address Poisoning?
+Lookalike Addresses in Stablecoin Signature Requests",
+https://github.com/jongkwang/llm-address-poisoning
 
 The model answers were generated through OpenRouter by models from several
 providers. Their terms of use may also apply to the answers.

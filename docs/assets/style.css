@@ -1,4 +1,4 @@
-/* Project page for "Can LLM Wallet Explainers Detect Lookalike Addresses?" (ICBTA 2026).
+/* Project page for "Can LLMs Detect Address Poisoning?" (ICBTA 2026).
    Layout: one reading column (~900px) of numbered sections; hex addresses in mono are the page's signature motif. */
 :root {
   --bg: #f6f7f9;
@@ -88,6 +88,11 @@ section { display: grid; gap: 18px; min-width: 0; }
 .addr .m { background: var(--match-bg); color: var(--match-ink); border-radius: 2px; }
 .addr .d { background: var(--diff-bg); color: var(--diff-ink); border-radius: 2px; font-weight: 600; }
 .addr .x { color: var(--muted); }
+/* phones: put each label above its address so the address fits on one line instead of leaving a one- or two-character last line */
+@media (max-width: 420px) {
+  .addr-compare { padding: 16px 12px; }
+  .addr-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
 
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
@@ -119,8 +124,23 @@ section { display: grid; gap: 18px; min-width: 0; }
 .levels th { font-size: 12px; color: var(--muted); font-weight: 500; }
 .levels td.addr { font-size: 13px; }
 .scroll { overflow-x: auto; }
+/* narrow screens: the same sideways-scroll hint as the charts, for the tables wider than the screen */
+@media (max-width: 760px) {
+  .scroll::before { content: "Scroll sideways to see the whole table \2192"; display: block; position: sticky; left: 0; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  :lang(ko) .scroll::before { content: "표를 옆으로 밀면 전체를 볼 수 있습니다 \2192"; }
+  :lang(ja) .scroll::before { content: "横にスクロールすると表全体を表示できます \2192"; }
+}
 
 .chart svg { display: block; width: 100%; height: auto; }
+/* narrow screens: keep chart text legible and let the chart scroll sideways inside its panel, as the diagram does */
+@media (max-width: 760px) {
+  .chart { overflow-x: auto; }
+  .chart svg { min-width: 600px; }
+  .two .chart svg { min-width: 360px; }
+  .chart::before { content: "Scroll sideways to see the whole chart \2192"; display: block; position: sticky; left: 0; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  :lang(ko) .chart::before { content: "차트를 옆으로 밀면 전체를 볼 수 있습니다 \2192"; }
+  :lang(ja) .chart::before { content: "横にスクロールするとグラフ全体を表示できます \2192"; }
+}
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
 .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
 .grid-l { stroke: var(--line); stroke-width: 1; }
@@ -166,9 +186,10 @@ blockquote { margin: 0; padding: 10px 12px; border-left: 3px solid var(--line); 
 blockquote .tr { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-family: var(--font-body); font-size: 13px; color: var(--ink-2); }
 
 .mt { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
-.mt th, .mt td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt th, .mt td { padding: 9px 5px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mt th { color: var(--muted); font-weight: 500; font-size: 12px; vertical-align: bottom; }
-.mt th:first-child, .mt td:first-child { text-align: left; }
+.mt th:first-child, .mt td:first-child { text-align: left; padding-left: 0; }
+.mt th:last-child, .mt td:last-child { padding-right: 0; }
 .mt td.name { font-weight: 500; }
 .mt tr.tier td { color: var(--accent); font-size: 12px; text-align: left; padding-top: 14px; border-bottom: none; }
 .hl-bad { color: var(--bad); font-weight: 700; }
